@@ -39,13 +39,14 @@
   <style>
     /* =====================================================================
        HERO LEFT BACKGROUND IMAGE
-       Replace 'hero-bg.jpg' with your exact image filename or link
+       Currently uses a live workspace image so it works immediately.
+       To use your own photo, upload it to GitHub (e.g., my-photo.jpg) and
+       replace the https://... link below with 'my-photo.jpg'
        ===================================================================== */
     .hero-left-bg {
       background-image:
         linear-gradient(to top, rgba(15, 23, 42, 0.82), rgba(15, 23, 42, 0.18)),
-        url('hero-bg.jpg'),
-        linear-gradient(135deg, #4338CA 0%, #1E1B4B 100%);
+        url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80');
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
@@ -104,7 +105,7 @@
     </div>
   </header>
 
-  <!-- 2. HERO SECTION -->
+  <!-- 2. HERO SECTION (LEFT BACKGROUND IMAGE + RIGHT CONTENT) -->
   <section class="relative overflow-hidden border-b border-slate-200/80 dark:border-slate-800/80">
     <div class="grid grid-cols-1 lg:grid-cols-12 min-h-[560px] lg:min-h-[620px]">
 
@@ -417,9 +418,7 @@
     </div>
   </div>
 
-  <!-- =====================================================================
-       9. PORTFOLIO DATA (EDIT YOUR CASE STUDIES & TESTIMONIALS HERE)
-       ===================================================================== -->
+  <!-- 9. PORTFOLIO DATA & SCRIPTS -->
   <script>
     const caseStudies = [
       {
@@ -598,13 +597,3 @@
   </script>
 </body>
 </html>
-.hero-left-bg {
-      background-image:
-        linear-gradient(to top, rgba(15, 23, 42, 0.82), rgba(15, 23, 42, 0.18)),
-        url('YAHAN_APNI_IMAGE_KA_LINK_PASTE_KAREIN'),
-        linear-gradient(135deg, #4338CA 0%, #1E1B4B 100%);
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
-    }
-    
