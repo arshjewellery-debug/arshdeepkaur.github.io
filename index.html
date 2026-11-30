@@ -4,14 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Arshdeep Kaur — Digital Marketer & Growth Specialist</title>
-  <meta name="description" content="Portfolio of Arshdeep Kaur, a Digital Marketer with 1 year of hands-on experience in Paid Ads, SEO, Content, and Analytics." />
+  <meta name="description" content="Portfolio of Arshdeep Kaur — Digital Marketer with 1 year of hands-on experience in Paid Ads, SEO, Content, and GA4 Analytics." />
 
-  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind CSS CDN -->
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -36,12 +36,28 @@
     };
   </script>
 
+  <!-- Custom Styles -->
   <style>
-    /* Subtle scroll reveal animation */
+    /* =====================================================================
+       HERO LEFT BACKGROUND IMAGE
+       Replace 'hero-bg.jpg' below with your exact image filename or link
+       (e.g., url('images/my-photo.png') or url('https://...'))
+       ===================================================================== */
+    .hero-left-bg {
+      background-image:
+        linear-gradient(to top, rgba(15, 23, 42, 0.82), rgba(15, 23, 42, 0.18)),
+        url('hero-bg.jpg'),
+        linear-gradient(135deg, #4338CA 0%, #1E1B4B 100%);
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    /* Smooth Scroll Reveal */
     .reveal {
       opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 0.6s ease, transform 0.6s ease;
+      transform: translateY(16px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
     }
     .reveal.visible {
       opacity: 1;
@@ -52,33 +68,31 @@
 
 <body class="bg-[#FAFAFA] text-[#0F172A] dark:bg-slate-950 dark:text-slate-100 antialiased transition-colors duration-300">
 
-  <!-- 1. STICKY NAVBAR -->
+  <!-- =====================================================================
+       1. NAVIGATION BAR
+       ===================================================================== -->
   <header class="sticky top-0 z-40 backdrop-blur-md bg-[#FAFAFA]/85 dark:bg-slate-950/85 border-b border-slate-200/80 dark:border-slate-800/80">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
       <a href="#" class="font-display font-extrabold text-xl tracking-tight text-slate-900 dark:text-white">
         Arshdeep<span class="text-brand-600 dark:text-brand-500">.digital</span>
       </a>
 
-      <!-- Desktop Nav -->
       <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600 dark:text-slate-300">
-        <a href="#about" class="hover:text-brand-600 dark:hover:text-brand-400 transition">About</a>
-        <a href="#work" class="hover:text-brand-600 dark:hover:text-brand-400 transition">Work</a>
         <a href="#skills" class="hover:text-brand-600 dark:hover:text-brand-400 transition">Skills</a>
+        <a href="#work" class="hover:text-brand-600 dark:hover:text-brand-400 transition">Case Studies</a>
         <a href="#testimonials" class="hover:text-brand-600 dark:hover:text-brand-400 transition">Testimonials</a>
+        <a href="#about" class="hover:text-brand-600 dark:hover:text-brand-400 transition">Experience</a>
         <a href="#contact" class="hover:text-brand-600 dark:hover:text-brand-400 transition">Contact</a>
       </nav>
 
-      <!-- Right Controls -->
       <div class="flex items-center gap-3">
-        <!-- Light / Dark Mode Toggle -->
+        <!-- Theme Switcher -->
         <button id="theme-toggle" type="button" aria-label="Toggle dark mode"
           class="p-2 rounded-lg border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-900 transition">
-          <!-- Sun icon (shown in dark mode) -->
-          <svg id="icon-sun" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
           </svg>
-          <!-- Moon icon (shown in light mode) -->
-          <svg id="icon-moon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
           </svg>
         </button>
@@ -98,46 +112,40 @@
       </div>
     </div>
 
-    <!-- Mobile Nav Dropdown -->
+    <!-- Mobile Menu -->
     <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-[#FAFAFA] dark:bg-slate-950 px-4 py-4 space-y-3 text-sm font-medium">
-      <a href="#about" class="block py-1 text-slate-700 dark:text-slate-300">About</a>
-      <a href="#work" class="block py-1 text-slate-700 dark:text-slate-300">Work</a>
       <a href="#skills" class="block py-1 text-slate-700 dark:text-slate-300">Skills</a>
+      <a href="#work" class="block py-1 text-slate-700 dark:text-slate-300">Case Studies</a>
       <a href="#testimonials" class="block py-1 text-slate-700 dark:text-slate-300">Testimonials</a>
+      <a href="#about" class="block py-1 text-slate-700 dark:text-slate-300">Experience</a>
       <a href="#contact" class="block py-1 text-slate-700 dark:text-slate-300">Contact</a>
-      <a href="#contact" class="inline-block mt-2 px-4 py-2 rounded-lg bg-brand-600 text-white font-semibold">Hire Me</a>
     </div>
   </header>
 
-  <!-- 2. HERO SECTION (LEFT-SIDE BACKGROUND IMAGE + RIGHT-SIDE CONTENT) -->
+  <!-- =====================================================================
+       2. HERO SECTION (LEFT BACKGROUND IMAGE + RIGHT VALUE PROPOSITION)
+       ===================================================================== -->
   <section class="relative overflow-hidden border-b border-slate-200/80 dark:border-slate-800/80">
-    <div class="grid grid-cols-1 lg:grid-cols-12 min-h-[580px] lg:min-h-[640px]">
+    <div class="grid grid-cols-1 lg:grid-cols-12 min-h-[580px] lg:min-h-[630px]">
 
-      <!-- LEFT SIDE BACKGROUND IMAGE -->
-      <!-- REPLACE "hero-bg.jpg" with your actual image filename (e.g., my-photo.jpg) in the same folder -->
-      <div class="relative lg:col-span-5 min-h-[340px] sm:min-h-[420px] lg:min-h-full bg-slate-900">
-        <img
-          src="hero-bg.jpg"
-          alt="Arshdeep Kaur — Digital Marketer"
-          class="w-full h-full object-cover object-center"
-          onerror="this.style.display='none'; this.parentElement.classList.add('bg-gradient-to-br','from-brand-700','via-indigo-800','to-slate-900');"
-        />
-        <!-- Subtle gradient overlay for smooth blend & legibility -->
-        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-950/20 to-transparent lg:bg-gradient-to-r lg:from-transparent lg:via-slate-950/10 lg:to-[#FAFAFA] dark:lg:to-slate-950"></div>
-
-        <!-- Subtle floating tag over the left image -->
-        <div class="absolute bottom-5 left-5 right-5 lg:right-8 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border border-slate-200/70 dark:border-slate-700/70 rounded-xl px-4 py-3 shadow-sm">
-          <p class="text-xs font-semibold uppercase tracking-wider text-brand-600 dark:text-brand-400">Digital Marketing • 1+ Year Exp.</p>
-          <p class="text-sm font-medium text-slate-800 dark:text-slate-200 mt-0.5">Paid Social • Search • SEO • GA4 Insights</p>
+      <!-- LEFT COLUMN: BACKGROUND IMAGE -->
+      <div class="hero-left-bg relative lg:col-span-5 min-h-[340px] sm:min-h-[420px] lg:min-h-full flex items-end p-6 sm:p-8">
+        <div class="w-full bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border border-slate-200/70 dark:border-slate-700/70 rounded-xl px-4 py-3.5 shadow-sm">
+          <p class="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">
+            Digital Marketer • 1+ Year Hands-On Experience
+          </p>
+          <p class="text-sm font-medium text-slate-800 dark:text-slate-200 mt-0.5">
+            Meta Ads • Google Search • SEO • GA4 Reporting
+          </p>
         </div>
       </div>
 
-      <!-- RIGHT SIDE HERO COPY & STATS -->
+      <!-- RIGHT COLUMN: HEADLINE, BIO & METRICS -->
       <div class="lg:col-span-7 flex items-center px-4 sm:px-8 lg:px-14 py-12 lg:py-16">
         <div class="max-w-xl mx-auto lg:mx-0">
           <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-brand-50 text-brand-700 dark:bg-brand-950/80 dark:text-brand-300 border border-brand-200/70 dark:border-brand-800/70 mb-5">
             <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-            Available for Full-Time Roles & Freelance Projects
+            Open to Full-Time Roles &amp; Freelance Campaigns
           </span>
 
           <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.12]">
@@ -145,14 +153,13 @@
           </h1>
 
           <p class="mt-5 text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
-            I’m Arshdeep Kaur, a digital marketer with 1 year of hands-on experience running high-intent Meta and Google campaigns, improving organic search visibility, and turning analytics into practical optimizations. Fast to test, sharp with numbers, and focused on real business outcomes.
+            Hi, I’m Arshdeep Kaur. Over the past year, I’ve planned, launched, and optimized paid social, search ads, and SEO campaigns—turning raw GA4 data into practical weekly improvements that lower acquisition costs.
           </p>
 
-          <!-- CTAs -->
           <div class="mt-7 flex flex-wrap items-center gap-3.5">
             <a href="#work"
               class="px-5 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold shadow-sm transition">
-              Explore My Work
+              View Case Studies
             </a>
             <a href="resume.pdf" download
               class="px-5 py-3 rounded-xl border border-slate-300 dark:border-slate-700 hover:border-brand-600 dark:hover:border-brand-500 text-slate-800 dark:text-slate-200 text-sm font-semibold transition">
@@ -160,7 +167,7 @@
             </a>
           </div>
 
-          <!-- Quick Stats Bar -->
+          <!-- Quick Proof Bar -->
           <div class="mt-10 pt-7 border-t border-slate-200 dark:border-slate-800 grid grid-cols-3 gap-4 sm:gap-6">
             <div>
               <p class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">3.8x</p>
@@ -168,7 +175,7 @@
             </div>
             <div>
               <p class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">12+</p>
-              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">Campaigns Executed</p>
+              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">Campaigns Managed</p>
             </div>
             <div>
               <p class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">+145%</p>
@@ -181,145 +188,179 @@
     </div>
   </section>
 
-  <!-- 3. ABOUT & 1-YEAR EXPERIENCE SNAPSHOT -->
-  <section id="about" class="py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto reveal">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-      <div class="lg:col-span-6">
-        <p class="text-xs font-bold uppercase tracking-widest text-brand-600 dark:text-brand-400">About Me</p>
+  <!-- =====================================================================
+       3. CORE SKILLS & MARTECH STACK
+       ===================================================================== -->
+  <section id="skills" class="py-18 pt-20 pb-16 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto reveal">
+    <div class="max-w-2xl mb-10">
+      <p class="text-xs font-bold uppercase tracking-widest text-brand-600 dark:text-brand-400">Core Capabilities</p>
+      <h2 class="mt-2 font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+        Tools &amp; channels I execute with daily
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6">
+        <h3 class="font-display font-bold text-base text-slate-900 dark:text-white mb-4">Paid Acquisition</h3>
+        <div class="flex flex-wrap gap-2">
+          <span class="px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Meta Ads Manager</span>
+          <span class="px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Google Search Ads</span>
+          <span class="px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Audience Retargeting</span>
+          <span class="px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">A/B Creative Testing</span>
+        </div>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6">
+        <h3 class="font-display font-bold text-base text-slate-900 dark:text-white mb-4">SEO &amp; Content</h3>
+        <div class="flex flex-wrap gap-2">
+          <span class="px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">On-Page SEO</span>
+          <span class="px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Keyword Research</span>
+          <span class="px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Content Calendars</span>
+          <span class="px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Canva &amp; Ad Copy</span>
+        </div>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6">
+        <h3 class="font-display font-bold text-base text-slate-900 dark:text-white mb-4">Analytics &amp; CRO</h3>
+        <div class="flex flex-wrap gap-2">
+          <span class="px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Google Analytics 4</span>
+          <span class="px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Search Console</span>
+          <span class="px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">UTM Attribution</span>
+          <span class="px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Landing Page Audits</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       4. FEATURED CASE STUDIES
+       ===================================================================== -->
+  <section id="work" class="py-20 px-4 sm:px-6 lg:px-8 bg-slate-100/70 dark:bg-slate-900/40 border-y border-slate-200/80 dark:border-slate-800/80 reveal">
+    <div class="max-w-6xl mx-auto">
+      <div class="max-w-2xl mb-12">
+        <p class="text-xs font-bold uppercase tracking-widest text-brand-600 dark:text-brand-400">Featured Work</p>
         <h2 class="mt-2 font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
-          One year of hands-on execution—no fluff, just testing &amp; learning fast.
+          Campaigns &amp; measurable outcomes
         </h2>
-        <p class="mt-4 text-slate-600 dark:text-slate-300 leading-relaxed">
-          Over my first year in digital marketing, I’ve worked closely on real campaign launches, creative A/B testing, keyword research, and landing page improvements. I enjoy connecting creative hooks with data from GA4 and ad managers so every rupee spent has a clear reason behind it.
-        </p>
-        <p class="mt-3 text-slate-600 dark:text-slate-300 leading-relaxed">
-          Whether it’s cutting wasted ad spend on underperforming ad sets or fixing on-page SEO basics that bring steady search traffic, I focus on clean tracking and consistent weekly iteration.
+        <p class="mt-2 text-slate-600 dark:text-slate-300 text-sm sm:text-base">
+          Select any card to inspect the challenge, execution steps, and final campaign metrics.
         </p>
       </div>
 
-      <!-- Experience Timeline Card -->
-      <div class="lg:col-span-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 sm:p-7 shadow-xs">
+      <div id="case-studies-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Populated cleanly via JS array at the bottom -->
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       5. TESTIMONIALS (WITH INTERACTIVE ADD REVIEW MODAL)
+       ===================================================================== -->
+  <section id="testimonials" class="py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto reveal">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+      <div>
+        <p class="text-xs font-bold uppercase tracking-widest text-brand-600 dark:text-brand-400">Testimonials</p>
+        <h2 class="mt-2 font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+          What teammates &amp; clients say
+        </h2>
+      </div>
+
+      <button type="button" onclick="toggleModal('testimonial-modal', true)"
+        class="self-start sm:self-auto px-4 py-2 rounded-xl border border-brand-600 text-brand-600 dark:text-brand-400 dark:border-brand-400 hover:bg-brand-50 dark:hover:bg-brand-950/60 text-sm font-semibold transition">
+        + Add a Testimonial
+      </button>
+    </div>
+
+    <div id="testimonials-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <!-- Populated cleanly via JS array at the bottom -->
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       6. ABOUT & 1-YEAR EXPERIENCE SNAPSHOT
+       ===================================================================== -->
+  <section id="about" class="py-20 px-4 sm:px-6 lg:px-8 bg-slate-100/70 dark:bg-slate-900/40 border-y border-slate-200/80 dark:border-slate-800/80 reveal">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      <div class="lg:col-span-6">
+        <p class="text-xs font-bold uppercase tracking-widest text-brand-600 dark:text-brand-400">Experience &amp; Approach</p>
+        <h2 class="mt-2 font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+          One year of real execution—fast to test, sharp with numbers.
+        </h2>
+        <p class="mt-4 text-slate-600 dark:text-slate-300 leading-relaxed">
+          Over my first year in digital marketing, I’ve focused on bridging creative messaging with clean analytics. Rather than guessing what works, I run structured creative tests, track every click with UTMs and GA4, and double down on what actually converts.
+        </p>
+      </div>
+
+      <div class="lg:col-span-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 sm:p-7">
         <div class="flex items-center justify-between flex-wrap gap-2 pb-4 border-b border-slate-100 dark:border-slate-800">
           <div>
-            <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Digital Marketing Executive / Associate</h3>
-            <p class="text-sm text-slate-500 dark:text-slate-400">Past 12 Months • Hands-On Growth &amp; Campaigns</p>
+            <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Digital Marketing Executive</h3>
+            <p class="text-sm text-slate-500 dark:text-slate-400">Past 12 Months • Paid Ads, SEO &amp; Analytics</p>
           </div>
           <span class="px-3 py-1 text-xs font-semibold rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-300">
-            1 Yr Experience
+            1 Year Experience
           </span>
         </div>
-        <ul class="mt-5 space-y-3.5 text-sm text-slate-600 dark:text-slate-300">
+        <ul class="mt-5 space-y-3 text-sm text-slate-600 dark:text-slate-300">
           <li class="flex items-start gap-2.5">
             <span class="mt-1.5 w-2 h-2 rounded-full bg-brand-600 shrink-0"></span>
-            <span>Managed Meta &amp; Google Search ad sets, testing audience segments, hooks, and landing pages to lower CPA.</span>
+            <span>Launched and monitored Meta &amp; Google Search campaigns, reducing CPA through weekly hook and audience testing.</span>
           </li>
           <li class="flex items-start gap-2.5">
             <span class="mt-1.5 w-2 h-2 rounded-full bg-brand-600 shrink-0"></span>
-            <span>Conducted keyword research, on-page SEO optimization, and content calendars for steady organic traffic growth.</span>
+            <span>Executed keyword research, on-page SEO fixes, and monthly content calendars to grow non-branded organic traffic.</span>
           </li>
           <li class="flex items-start gap-2.5">
             <span class="mt-1.5 w-2 h-2 rounded-full bg-brand-600 shrink-0"></span>
-            <span>Tracked CTR, conversions, and user drop-offs in GA4 and Search Console to share weekly performance summaries.</span>
+            <span>Built weekly KPI reports in GA4 and Search Console to spot funnel drop-offs and improve landing page conversions.</span>
           </li>
         </ul>
       </div>
     </div>
   </section>
 
-  <!-- 4. FEATURED CASE STUDIES -->
-  <section id="work" class="py-20 px-4 sm:px-6 lg:px-8 bg-slate-100/70 dark:bg-slate-900/40 border-y border-slate-200/80 dark:border-slate-800/80 reveal">
-    <div class="max-w-6xl mx-auto">
-      <div class="max-w-2xl mb-12">
-        <p class="text-xs font-bold uppercase tracking-widest text-brand-600 dark:text-brand-400">Case Studies</p>
+  <!-- =====================================================================
+       7. CONTACT & FOOTER
+       ===================================================================== -->
+  <section id="contact" class="py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto reveal">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+      <div class="lg:col-span-5">
+        <p class="text-xs font-bold uppercase tracking-widest text-brand-600 dark:text-brand-400">Contact</p>
         <h2 class="mt-2 font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
-          Selected campaigns &amp; growth projects
+          Let’s grow your brand or team.
         </h2>
-        <p class="mt-2 text-slate-600 dark:text-slate-300 text-sm sm:text-base">
-          Click any project card to view the full breakdown of the challenge, strategy, execution, and results.
+        <p class="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+          Hiring for a digital marketing role or looking for help with paid ads, SEO, or analytics? Send a message or copy my email below.
         </p>
+
+        <div class="mt-6 p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
+          <span id="email-text" class="text-sm font-medium text-slate-800 dark:text-slate-200 truncate">
+            arshdeep.marketing@example.com
+          </span>
+          <button id="copy-email-btn" type="button" onclick="copyEmail()"
+            class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-brand-50 dark:hover:bg-brand-950 text-xs font-semibold text-slate-700 dark:text-slate-200 shrink-0 transition">
+            Copy Email
+          </button>
+        </div>
+
+        <div class="mt-6 flex items-center gap-4 text-sm font-medium text-slate-600 dark:text-slate-400">
+          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="hover:text-brand-600 dark:hover:text-brand-400 transition">LinkedIn</a>
+          <span>•</span>
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="hover:text-brand-600 dark:hover:text-brand-400 transition">Instagram</a>
+          <span>•</span>
+          <a href="https://x.com" target="_blank" rel="noopener noreferrer" class="hover:text-brand-600 dark:hover:text-brand-400 transition">X (Twitter)</a>
+        </div>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <!-- Case Study 1 -->
-        <article class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 flex flex-col justify-between hover:border-brand-500/60 transition">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-4">
-              <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-300">
-                Meta Ads • D2C
-              </span>
-              <span class="text-xs font-bold text-emerald-600 dark:text-emerald-400">3.8x ROAS</span>
+      <div class="lg:col-span-7 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 sm:p-8">
+        <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="name" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Your Name</label>
+              <input id="name" type="text" required placeholder="Aman Sharma"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
             </div>
-            <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Scaling Paid Social for a Local Skincare Brand</h3>
-            <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">
-              <strong>Challenge:</strong> High cost per purchase and ad fatigue across broad audiences.
-            </p>
-            <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">
-              <strong>Action:</strong> Split prospecting vs. retargeting funnels and tested short-form UGC hooks weekly.
-            </p>
-          </div>
-          <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
-            <span class="text-xs font-semibold text-slate-700 dark:text-slate-300">-28% Cost / Purchase</span>
-            <button type="button" onclick="openCaseModal(0)" class="text-sm font-semibold text-brand-600 dark:text-brand-400 hover:underline">
-              Read Breakdown →
-            </button>
-          </div>
-        </article>
-
-        <!-- Case Study 2 -->
-        <article class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 flex flex-col justify-between hover:border-brand-500/60 transition">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-4">
-              <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-300">
-                SEO &amp; Content
-              </span>
-              <span class="text-xs font-bold text-emerald-600 dark:text-emerald-400">+145% Traffic</span>
-            </div>
-            <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Organic Search Growth for a Service Business</h3>
-            <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">
-              <strong>Challenge:</strong> Minimal non-branded search traffic and thin service pages.
-            </p>
-            <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">
-              <strong>Action:</strong> Mapped high-intent local/service keywords, improved title tags, and published helpful guides.
-            </p>
-          </div>
-          <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
-            <span class="text-xs font-semibold text-slate-700 dark:text-slate-300">18 Top-10 Keywords</span>
-            <button type="button" onclick="openCaseModal(1)" class="text-sm font-semibold text-brand-600 dark:text-brand-400 hover:underline">
-              Read Breakdown →
-            </button>
-          </div>
-        </article>
-
-        <!-- Case Study 3 -->
-        <article class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 flex flex-col justify-between hover:border-brand-500/60 transition">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-4">
-              <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-300">
-                Google Ads &amp; CRO
-              </span>
-              <span class="text-xs font-bold text-emerald-600 dark:text-emerald-400">-34% CPL</span>
-            </div>
-            <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Lead Generation Funnel &amp; Landing Page Cleanup</h3>
-            <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">
-              <strong>Challenge:</strong> Search clicks weren’t converting into qualified inquiry forms.
-            </p>
-            <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">
-              <strong>Action:</strong> Added negative keywords, tightened ad-to-page messaging, and simplified form fields.
-            </p>
-          </div>
-          <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
-            <span class="text-xs font-semibold text-slate-700 dark:text-slate-300">+42% Form Conversion</span>
-            <button type="button" onclick="openCaseModal(2)" class="text-sm font-semibold text-brand-600 dark:text-brand-400 hover:underline">
-              Read Breakdown →
-            </button>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- 5. SKILLS & MARTECH STACK -->
-  <section id="skills" class="py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto reveal">
-    <div class="max-w-2xl mb-12">
-      <p class="text-xs font-bold uppercase tracking-widest text-brand-600 dark:text-brand-400">Skills &amp; Tools</p>
-      <h2 class="mt-2 font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+            <div>
+              <label for="email" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Email Address</label>
+              <input id="email" type="email" required placeholder="aman@company.com"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm focus:outline-none focus:ring
