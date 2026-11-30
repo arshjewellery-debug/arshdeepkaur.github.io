@@ -1,693 +1,325 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fafafa">
-  <meta name="description" content="Arshdeep Kaur is a digital marketer focused on paid media, SEO, social growth, and measurable results.">
-  <title>Arshdeep Kaur — Digital Marketer</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arshdeep Kaur — Digital Marketer & Growth Specialist</title>
+  <meta name="description" content="Portfolio of Arshdeep Kaur, a Digital Marketer with 1 year of hands-on experience in Paid Ads, SEO, Content, and Analytics." />
 
-  <!-- Tailwind CDN keeps this portfolio easy to edit and deploy on GitHub Pages. -->
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
+      darkMode: 'class',
       theme: {
         extend: {
-          colors: {
-            ink: "#0F172A",
-            paper: "#FAFAFA",
-            accent: "#4F46E5"
-          },
           fontFamily: {
-            sans: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"],
-            display: ["DM Sans", "Inter", "ui-sans-serif", "sans-serif"]
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#EEF2FF',
+              100: '#E0E7FF',
+              500: '#6366F1',
+              600: '#4F46E5',
+              700: '#4338CA',
+            }
           }
         }
       }
     };
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
   <style>
-    :root {
-      color-scheme: light;
-      --page: #fafafa;
-      --surface: #ffffff;
-      --surface-soft: #f1f3f8;
-      --text: #0f172a;
-      --muted: #64748b;
-      --line: #e2e8f0;
-      --accent: #4f46e5;
-      --accent-soft: #eef2ff;
+    /* Subtle scroll reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
     }
-
-    :root.dark {
-      color-scheme: dark;
-      --page: #0b1020;
-      --surface: #111827;
-      --surface-soft: #1b2537;
-      --text: #f1f5f9;
-      --muted: #a1aec2;
-      --line: #283548;
-      --accent: #818cf8;
-      --accent-soft: #20264d;
-    }
-
-    * { box-sizing: border-box; }
-    html { scroll-padding-top: 6rem; }
-    body {
-      background: var(--page);
-      color: var(--text);
-      font-family: Inter, ui-sans-serif, system-ui, sans-serif;
-      transition: background-color .25s ease, color .25s ease;
-    }
-    ::selection { background: #c7d2fe; color: #1e1b4b; }
-    .surface { background: var(--surface); }
-    .surface-soft { background: var(--surface-soft); }
-    .text-main { color: var(--text); }
-    .text-muted { color: var(--muted); }
-    .border-theme { border-color: var(--line); }
-    .accent-text { color: var(--accent); }
-    .accent-bg { background: var(--accent); }
-    .accent-soft { background: var(--accent-soft); }
-    .nav-glass { background: color-mix(in srgb, var(--page) 88%, transparent); }
-    .skill-tag { display: inline-flex; border: 1px solid var(--line); background: var(--surface-soft); color: var(--muted); border-radius: 9999px; padding: .45rem .75rem; font-size: .75rem; line-height: 1rem; }
-    .hero-grid {
-      background-image: linear-gradient(to right, color-mix(in srgb, var(--line) 38%, transparent) 1px, transparent 1px),
-        linear-gradient(to bottom, color-mix(in srgb, var(--line) 38%, transparent) 1px, transparent 1px);
-      background-size: 46px 46px;
-      mask-image: linear-gradient(to bottom, black, transparent 84%);
-    }
-    .reveal { opacity: 1; transform: none; }
-    .reveal-ready .reveal { opacity: 0; transform: translateY(18px); transition: opacity .65s ease, transform .65s ease; }
-    .reveal-ready .reveal.is-visible { opacity: 1; transform: translateY(0); }
-    .dialog-backdrop::backdrop { background: rgb(15 23 42 / .62); backdrop-filter: blur(5px); }
-    dialog { color: var(--text); }
-    .focus-ring:focus-visible { outline: 3px solid #818cf8; outline-offset: 3px; }
-    .menu-open { overflow: hidden; }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
-      .reveal-ready .reveal { opacity: 1; transform: none; }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
     }
   </style>
 </head>
-<body class="text-main antialiased">
-  <!-- Navbar: update the brand and navigation labels here. -->
-  <header class="sticky top-0 z-40 border-b border-theme nav-glass backdrop-blur-xl">
-    <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-8" aria-label="Main navigation">
-      <a href="#home" class="focus-ring text-lg font-bold tracking-tight" aria-label="Arshdeep.digital home">
-        Arshdeep<span class="accent-text">.digital</span>
+
+<body class="bg-[#FAFAFA] text-[#0F172A] dark:bg-slate-950 dark:text-slate-100 antialiased transition-colors duration-300">
+
+  <!-- 1. STICKY NAVBAR -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-[#FAFAFA]/85 dark:bg-slate-950/85 border-b border-slate-200/80 dark:border-slate-800/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#" class="font-display font-extrabold text-xl tracking-tight text-slate-900 dark:text-white">
+        Arshdeep<span class="text-brand-600 dark:text-brand-500">.digital</span>
       </a>
-      <div class="hidden items-center gap-7 md:flex">
-        <a class="nav-link text-sm text-muted transition hover:text-main" href="#about">About</a>
-        <a class="nav-link text-sm text-muted transition hover:text-main" href="#work">Work</a>
-        <a class="nav-link text-sm text-muted transition hover:text-main" href="#skills">Skills</a>
-        <a class="nav-link text-sm text-muted transition hover:text-main" href="#testimonials">Testimonials</a>
-        <a class="nav-link text-sm text-muted transition hover:text-main" href="#contact">Contact</a>
-      </div>
-      <div class="flex items-center gap-2 sm:gap-3">
-        <button id="theme-toggle" class="focus-ring surface flex h-10 w-10 items-center justify-center rounded-full border border-theme transition hover:scale-105" type="button" aria-label="Switch to dark mode" title="Switch color theme">
-          <svg id="theme-icon" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-            <path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.6 8.6 0 1 0 20.2 15.1Z" stroke-linecap="round" stroke-linejoin="round"/>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600 dark:text-slate-300">
+        <a href="#about" class="hover:text-brand-600 dark:hover:text-brand-400 transition">About</a>
+        <a href="#work" class="hover:text-brand-600 dark:hover:text-brand-400 transition">Work</a>
+        <a href="#skills" class="hover:text-brand-600 dark:hover:text-brand-400 transition">Skills</a>
+        <a href="#testimonials" class="hover:text-brand-600 dark:hover:text-brand-400 transition">Testimonials</a>
+        <a href="#contact" class="hover:text-brand-600 dark:hover:text-brand-400 transition">Contact</a>
+      </nav>
+
+      <!-- Right Controls -->
+      <div class="flex items-center gap-3">
+        <!-- Light / Dark Mode Toggle -->
+        <button id="theme-toggle" type="button" aria-label="Toggle dark mode"
+          class="p-2 rounded-lg border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-900 transition">
+          <!-- Sun icon (shown in dark mode) -->
+          <svg id="icon-sun" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <!-- Moon icon (shown in light mode) -->
+          <svg id="icon-moon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
           </svg>
         </button>
-        <a href="#contact" class="hidden rounded-full accent-bg px-5 py-2.5 text-sm font-semibold text-white transition hover:opacity-90 sm:inline-flex">Hire Me <span class="ml-2" aria-hidden="true">↗</span></a>
-        <button id="menu-toggle" class="focus-ring surface flex h-10 w-10 items-center justify-center rounded-full border border-theme md:hidden" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">
-          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg>
+
+        <a href="#contact"
+          class="hidden sm:inline-flex items-center px-4 py-2 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold shadow-sm transition">
+          Hire Me
+        </a>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" type="button" aria-label="Open menu"
+          class="md:hidden p-2 rounded-lg text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-900">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
         </button>
       </div>
-    </nav>
-    <div id="mobile-menu" class="surface hidden border-t border-theme px-5 pb-5 md:hidden">
-      <div class="mx-auto flex max-w-7xl flex-col gap-1 pt-3">
-        <a class="mobile-link rounded-lg px-3 py-3 text-sm text-muted hover:accent-soft" href="#about">About</a>
-        <a class="mobile-link rounded-lg px-3 py-3 text-sm text-muted hover:accent-soft" href="#work">Work</a>
-        <a class="mobile-link rounded-lg px-3 py-3 text-sm text-muted hover:accent-soft" href="#skills">Skills</a>
-        <a class="mobile-link rounded-lg px-3 py-3 text-sm text-muted hover:accent-soft" href="#testimonials">Testimonials</a>
-        <a class="mobile-link rounded-lg px-3 py-3 text-sm text-muted hover:accent-soft" href="#contact">Contact</a>
-        <a class="mt-2 rounded-full accent-bg px-5 py-3 text-center text-sm font-semibold text-white" href="#contact">Hire Me ↗</a>
-      </div>
+    </div>
+
+    <!-- Mobile Nav Dropdown -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-[#FAFAFA] dark:bg-slate-950 px-4 py-4 space-y-3 text-sm font-medium">
+      <a href="#about" class="block py-1 text-slate-700 dark:text-slate-300">About</a>
+      <a href="#work" class="block py-1 text-slate-700 dark:text-slate-300">Work</a>
+      <a href="#skills" class="block py-1 text-slate-700 dark:text-slate-300">Skills</a>
+      <a href="#testimonials" class="block py-1 text-slate-700 dark:text-slate-300">Testimonials</a>
+      <a href="#contact" class="block py-1 text-slate-700 dark:text-slate-300">Contact</a>
+      <a href="#contact" class="inline-block mt-2 px-4 py-2 rounded-lg bg-brand-600 text-white font-semibold">Hire Me</a>
     </div>
   </header>
 
-  <main>
-    <!-- Hero: replace the bio and metric values with your latest numbers. -->
-    <section id="home" class="relative isolate overflow-hidden">
-      <div class="hero-grid absolute inset-0 -z-10" aria-hidden="true"></div>
-      <div class="mx-auto grid max-w-7xl gap-12 px-5 pb-16 pt-16 sm:px-8 sm:pb-20 sm:pt-24 lg:grid-cols-[1.15fr_.85fr] lg:items-center lg:gap-16 lg:pb-24 lg:pt-28">
-        <div class="reveal">
-          <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-theme surface px-3.5 py-2 text-xs font-medium text-muted shadow-sm">
-            <span class="h-2 w-2 rounded-full bg-emerald-500"></span> Open to thoughtful collaborations
-          </div>
-          <p class="mb-4 text-sm font-semibold uppercase tracking-[.2em] accent-text">Digital marketer · India</p>
-          <h1 class="max-w-3xl font-display text-5xl font-semibold leading-[1.06] tracking-[-.055em] sm:text-6xl lg:text-7xl">
-            Make every click count. <span class="accent-text">Make growth measurable.</span>
+  <!-- 2. HERO SECTION (LEFT-SIDE BACKGROUND IMAGE + RIGHT-SIDE CONTENT) -->
+  <section class="relative overflow-hidden border-b border-slate-200/80 dark:border-slate-800/80">
+    <div class="grid grid-cols-1 lg:grid-cols-12 min-h-[580px] lg:min-h-[640px]">
+
+      <!-- LEFT SIDE BACKGROUND IMAGE -->
+      <!-- REPLACE "hero-bg.jpg" with your actual image filename (e.g., my-photo.jpg) in the same folder -->
+      <div class="relative lg:col-span-5 min-h-[340px] sm:min-h-[420px] lg:min-h-full bg-slate-900">
+        <img
+          src="hero-bg.jpg"
+          alt="Arshdeep Kaur — Digital Marketer"
+          class="w-full h-full object-cover object-center"
+          onerror="this.style.display='none'; this.parentElement.classList.add('bg-gradient-to-br','from-brand-700','via-indigo-800','to-slate-900');"
+        />
+        <!-- Subtle gradient overlay for smooth blend & legibility -->
+        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-950/20 to-transparent lg:bg-gradient-to-r lg:from-transparent lg:via-slate-950/10 lg:to-[#FAFAFA] dark:lg:to-slate-950"></div>
+
+        <!-- Subtle floating tag over the left image -->
+        <div class="absolute bottom-5 left-5 right-5 lg:right-8 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border border-slate-200/70 dark:border-slate-700/70 rounded-xl px-4 py-3 shadow-sm">
+          <p class="text-xs font-semibold uppercase tracking-wider text-brand-600 dark:text-brand-400">Digital Marketing • 1+ Year Exp.</p>
+          <p class="text-sm font-medium text-slate-800 dark:text-slate-200 mt-0.5">Paid Social • Search • SEO • GA4 Insights</p>
+        </div>
+      </div>
+
+      <!-- RIGHT SIDE HERO COPY & STATS -->
+      <div class="lg:col-span-7 flex items-center px-4 sm:px-8 lg:px-14 py-12 lg:py-16">
+        <div class="max-w-xl mx-auto lg:mx-0">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-brand-50 text-brand-700 dark:bg-brand-950/80 dark:text-brand-300 border border-brand-200/70 dark:border-brand-800/70 mb-5">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            Available for Full-Time Roles & Freelance Projects
+          </span>
+
+          <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.12]">
+            Turning ad spend &amp; content into <span class="text-brand-600 dark:text-brand-400">measurable growth.</span>
           </h1>
-          <p class="mt-7 max-w-2xl text-base leading-7 text-muted sm:text-lg sm:leading-8">
-            I’m Arshdeep Kaur, a digital marketer with 1 year of hands-on execution across Paid Ads, SEO, and Social Media. I turn audience insight into focused experiments, useful content, and campaigns built to earn a measurable return.
+
+          <p class="mt-5 text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
+            I’m Arshdeep Kaur, a digital marketer with 1 year of hands-on experience running high-intent Meta and Google campaigns, improving organic search visibility, and turning analytics into practical optimizations. Fast to test, sharp with numbers, and focused on real business outcomes.
           </p>
-          <div class="mt-9 flex flex-col gap-3 sm:flex-row">
-            <a href="#work" class="focus-ring inline-flex items-center justify-center rounded-full accent-bg px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-indigo-500/20 transition hover:-translate-y-0.5 hover:opacity-90">Explore My Work <span class="ml-2" aria-hidden="true">↘</span></a>
-            <button id="resume-download" class="focus-ring inline-flex items-center justify-center gap-2 rounded-full border border-theme surface px-6 py-3.5 text-sm font-semibold transition hover:-translate-y-0.5 hover:border-indigo-400" type="button">
-              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v3h14v-3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+
+          <!-- CTAs -->
+          <div class="mt-7 flex flex-wrap items-center gap-3.5">
+            <a href="#work"
+              class="px-5 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold shadow-sm transition">
+              Explore My Work
+            </a>
+            <a href="resume.pdf" download
+              class="px-5 py-3 rounded-xl border border-slate-300 dark:border-slate-700 hover:border-brand-600 dark:hover:border-brand-500 text-slate-800 dark:text-slate-200 text-sm font-semibold transition">
               Download Resume
-            </button>
+            </a>
           </div>
-          <div class="mt-12 grid max-w-2xl grid-cols-3 gap-3 border-t border-theme pt-6 sm:gap-8">
-            <div><p class="text-2xl font-semibold tracking-tight sm:text-3xl">1<span class="accent-text">+</span></p><p class="mt-1 text-xs leading-5 text-muted sm:text-sm">Year experience</p></div>
-            <div><p class="text-2xl font-semibold tracking-tight sm:text-3xl">3.8<span class="accent-text">x</span></p><p class="mt-1 text-xs leading-5 text-muted sm:text-sm">Avg. campaign ROAS</p></div>
-            <div><p class="text-2xl font-semibold tracking-tight sm:text-3xl">12<span class="accent-text">+</span></p><p class="mt-1 text-xs leading-5 text-muted sm:text-sm">Campaigns managed</p></div>
-          </div>
-          <p class="mt-3 text-[11px] text-muted">Portfolio sample metrics — replace with verified results before publishing.</p>
-        </div>
 
-        <div class="reveal relative mx-auto w-full max-w-[500px]">
-          <div class="absolute -left-7 top-12 h-32 w-32 rounded-full bg-indigo-400/20 blur-3xl" aria-hidden="true"></div>
-          <div class="absolute -right-6 bottom-8 h-40 w-40 rounded-full bg-violet-400/20 blur-3xl" aria-hidden="true"></div>
-          <div class="surface relative rounded-[2rem] border border-theme p-5 shadow-2xl shadow-slate-900/10 sm:p-7">
-            <div class="flex items-center justify-between">
-              <div><p class="text-xs font-medium text-muted">Campaign snapshot</p><p class="mt-1 text-sm font-semibold">Paid + organic momentum</p></div>
-              <span class="rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">+24.8% <span class="font-normal">this month</span></span>
-            </div>
-            <div class="surface-soft mt-7 rounded-2xl p-4 sm:p-5">
-              <div class="flex items-end justify-between">
-                <div><p class="text-xs text-muted">Qualified actions</p><p class="mt-1 text-3xl font-semibold tracking-tight">1,284</p></div>
-                <p class="text-xs font-medium accent-text">↑ steady growth</p>
-              </div>
-              <div class="mt-6 flex h-36 items-end gap-2" aria-label="Illustrative campaign performance chart">
-                <span class="w-full rounded-t-md bg-indigo-200 dark:bg-indigo-950" style="height:34%"></span>
-                <span class="w-full rounded-t-md bg-indigo-300 dark:bg-indigo-900" style="height:47%"></span>
-                <span class="w-full rounded-t-md bg-indigo-300 dark:bg-indigo-900" style="height:42%"></span>
-                <span class="w-full rounded-t-md bg-indigo-400 dark:bg-indigo-800" style="height:61%"></span>
-                <span class="w-full rounded-t-md bg-indigo-400 dark:bg-indigo-800" style="height:55%"></span>
-                <span class="w-full rounded-t-md bg-indigo-500 dark:bg-indigo-700" style="height:76%"></span>
-                <span class="w-full rounded-t-md bg-indigo-500 dark:bg-indigo-700" style="height:69%"></span>
-                <span class="w-full rounded-t-md accent-bg" style="height:93%"></span>
-              </div>
-              <div class="mt-3 flex justify-between text-[10px] text-muted"><span>WEEK 01</span><span>WEEK 02</span><span>WEEK 03</span><span>WEEK 04</span></div>
-            </div>
-            <div class="mt-4 grid grid-cols-2 gap-3">
-              <div class="rounded-2xl border border-theme p-4"><p class="text-xs text-muted">Cost per lead</p><p class="mt-2 text-xl font-semibold">$8.40 <span class="text-xs font-medium text-emerald-600">−18%</span></p></div>
-              <div class="rounded-2xl border border-theme p-4"><p class="text-xs text-muted">Search visibility</p><p class="mt-2 text-xl font-semibold">+32% <span class="text-xs font-medium text-emerald-600">↗</span></p></div>
-            </div>
-            <p class="mt-3 text-center text-[10px] text-muted">Illustrative dashboard — example figures, not a live client report.</p>
-          </div>
-          <div class="surface absolute -bottom-5 -left-2 rounded-2xl border border-theme px-4 py-3 shadow-lg sm:-left-8">
-            <p class="text-[10px] font-medium uppercase tracking-wider text-muted">The approach</p>
-            <p class="mt-1 text-xs font-semibold">Test · Learn · Improve</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- About and experience: update the timeline details to match your actual role. -->
-    <section id="about" class="border-y border-theme surface">
-      <div class="mx-auto grid max-w-7xl gap-12 px-5 py-20 sm:px-8 sm:py-24 lg:grid-cols-2 lg:gap-20">
-        <div class="reveal">
-          <p class="text-sm font-semibold uppercase tracking-[.2em] accent-text">A little about me</p>
-          <h2 class="mt-4 max-w-xl font-display text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">Curious by nature. Clear on the numbers.</h2>
-          <p class="mt-6 max-w-xl leading-7 text-muted">
-            I’m an early-career marketer who likes bringing the right story to the right audience—and checking the data to see if it worked. Over the past year, I’ve balanced creative testing with GA4 and ad-platform analytics, learning to turn campaign signals into practical next steps.
-          </p>
-          <p class="mt-4 max-w-xl leading-7 text-muted">
-            My day-to-day spans paid acquisition, search-friendly content, and social media. I work in short feedback loops: set a clear goal, launch thoughtfully, review performance, and keep improving.
-          </p>
-          <div class="mt-8 flex flex-wrap gap-2">
-            <span class="rounded-full accent-soft px-3 py-1.5 text-xs font-medium accent-text">Agile execution</span>
-            <span class="rounded-full accent-soft px-3 py-1.5 text-xs font-medium accent-text">ROI-minded</span>
-            <span class="rounded-full accent-soft px-3 py-1.5 text-xs font-medium accent-text">Always learning</span>
-          </div>
-        </div>
-        <article class="reveal surface-soft rounded-3xl p-6 sm:p-8">
-          <div class="flex items-start justify-between gap-4">
+          <!-- Quick Stats Bar -->
+          <div class="mt-10 pt-7 border-t border-slate-200 dark:border-slate-800 grid grid-cols-3 gap-4 sm:gap-6">
             <div>
-              <p class="text-xs font-semibold uppercase tracking-[.16em] text-muted">Experience snapshot</p>
-              <h3 class="mt-3 text-xl font-semibold">Digital Marketing Associate</h3>
-              <p class="mt-1 text-sm text-muted">Growth Studio · May 2025 – Present</p>
+              <p class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">3.8x</p>
+              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">Avg. Campaign ROAS</p>
             </div>
-            <span class="shrink-0 rounded-full border border-theme surface px-3 py-1.5 text-xs font-medium">1 year</span>
+            <div>
+              <p class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">12+</p>
+              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">Campaigns Executed</p>
+            </div>
+            <div>
+              <p class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">+145%</p>
+              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">Organic Reach Growth</p>
+            </div>
           </div>
-          <div class="mt-7 border-l border-indigo-300 pl-5 dark:border-indigo-700">
-            <p class="text-sm font-semibold">What I work on</p>
-            <ul class="mt-3 space-y-2.5 text-sm leading-6 text-muted">
-              <li class="relative before:absolute before:-left-[25px] before:top-2 before:h-2 before:w-2 before:rounded-full before:accent-bg">Build and optimise Meta and Google Search campaigns against defined goals.</li>
-              <li class="relative before:absolute before:-left-[25px] before:top-2 before:h-2 before:w-2 before:rounded-full before:accent-bg">Support SEO research, on-page updates, and content calendars.</li>
-              <li class="relative before:absolute before:-left-[25px] before:top-2 before:h-2 before:w-2 before:rounded-full before:accent-bg">Track performance in GA4 and platform dashboards; share clear takeaways.</li>
-            </ul>
-          </div>
-          <div class="mt-7 grid grid-cols-2 gap-3">
-            <div class="surface rounded-2xl p-4"><p class="text-2xl font-semibold">12+</p><p class="mt-1 text-xs text-muted">campaigns supported</p></div>
-            <div class="surface rounded-2xl p-4"><p class="text-2xl font-semibold">+145%</p><p class="mt-1 text-xs text-muted">organic reach in sample project</p></div>
-          </div>
-          <p class="mt-4 text-[10px] leading-4 text-muted">Role, dates, and results are editable placeholders; replace with verified details.</p>
-        </article>
-      </div>
-    </section>
-
-    <!-- Case studies: replace sample challenge/action/results with approved client details. -->
-    <section id="work" class="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-24">
-      <div class="reveal flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
-        <div>
-          <p class="text-sm font-semibold uppercase tracking-[.2em] accent-text">Selected work</p>
-          <h2 class="mt-4 font-display text-3xl font-semibold tracking-tight sm:text-4xl">Small tests. Meaningful progress.</h2>
-        </div>
-        <p class="max-w-md text-sm leading-6 text-muted">A few sample projects showing how I approach the brief, the work, and the numbers that matter.</p>
-      </div>
-      <div id="case-study-grid" class="mt-10 grid gap-5 lg:grid-cols-3">
-        <article class="reveal surface flex flex-col rounded-3xl border border-theme p-6 transition hover:-translate-y-1 hover:shadow-xl hover:shadow-slate-900/5">
-          <div class="flex items-center justify-between"><span class="rounded-full accent-soft px-3 py-1.5 text-xs font-medium accent-text">Paid acquisition</span><span class="text-xs text-muted">01 / 03</span></div>
-          <h3 class="mt-6 text-xl font-semibold leading-snug">Local D2C Brand Meta Ads Scaling</h3>
-          <div class="mt-5 space-y-4 text-sm leading-6">
-            <p><span class="font-semibold">Challenge:</span> <span class="text-muted">A promising product had inconsistent purchases and rising acquisition costs.</span></p>
-            <p><span class="font-semibold">Action:</span> <span class="text-muted">Refined audience segments, tested creative hooks, and shifted budget toward higher-intent ad sets.</span></p>
-          </div>
-          <div class="mt-5 flex flex-wrap gap-2"><span class="rounded-lg surface-soft px-2.5 py-2 text-xs font-semibold">3.8x ROAS</span><span class="rounded-lg surface-soft px-2.5 py-2 text-xs font-semibold">−22% CPA</span></div>
-          <button class="case-open focus-ring mt-auto pt-7 text-left text-sm font-semibold accent-text hover:underline" type="button" data-case="d2c">Read Full Breakdown <span aria-hidden="true">→</span></button>
-        </article>
-        <article class="reveal surface flex flex-col rounded-3xl border border-theme p-6 transition hover:-translate-y-1 hover:shadow-xl hover:shadow-slate-900/5">
-          <div class="flex items-center justify-between"><span class="rounded-full accent-soft px-3 py-1.5 text-xs font-medium accent-text">SEO & content</span><span class="text-xs text-muted">02 / 03</span></div>
-          <h3 class="mt-6 text-xl font-semibold leading-snug">Service Business Organic Search Lift</h3>
-          <div class="mt-5 space-y-4 text-sm leading-6">
-            <p><span class="font-semibold">Challenge:</span> <span class="text-muted">A local service provider had useful expertise but little non-branded search visibility.</span></p>
-            <p><span class="font-semibold">Action:</span> <span class="text-muted">Mapped intent-led keywords, refreshed service pages, and built a practical publishing plan.</span></p>
-          </div>
-          <div class="mt-5 flex flex-wrap gap-2"><span class="rounded-lg surface-soft px-2.5 py-2 text-xs font-semibold">+145% organic reach</span><span class="rounded-lg surface-soft px-2.5 py-2 text-xs font-semibold">18 keywords tracked</span></div>
-          <button class="case-open focus-ring mt-auto pt-7 text-left text-sm font-semibold accent-text hover:underline" type="button" data-case="seo">Read Full Breakdown <span aria-hidden="true">→</span></button>
-        </article>
-        <article class="reveal surface flex flex-col rounded-3xl border border-theme p-6 transition hover:-translate-y-1 hover:shadow-xl hover:shadow-slate-900/5">
-          <div class="flex items-center justify-between"><span class="rounded-full accent-soft px-3 py-1.5 text-xs font-medium accent-text">Social & lead gen</span><span class="text-xs text-muted">03 / 03</span></div>
-          <h3 class="mt-6 text-xl font-semibold leading-snug">Social Media Lead-Gen Funnel</h3>
-          <div class="mt-5 space-y-4 text-sm leading-6">
-            <p><span class="font-semibold">Challenge:</span> <span class="text-muted">Strong engagement was not turning into consistent, qualified enquiries.</span></p>
-            <p><span class="font-semibold">Action:</span> <span class="text-muted">Connected helpful short-form content with a clearer offer, lead form, and follow-up path.</span></p>
-          </div>
-          <div class="mt-5 flex flex-wrap gap-2"><span class="rounded-lg surface-soft px-2.5 py-2 text-xs font-semibold">+41% enquiries</span><span class="rounded-lg surface-soft px-2.5 py-2 text-xs font-semibold">−30% CPL</span></div>
-          <button class="case-open focus-ring mt-auto pt-7 text-left text-sm font-semibold accent-text hover:underline" type="button" data-case="social">Read Full Breakdown <span aria-hidden="true">→</span></button>
-        </article>
-      </div>
-      <p class="mt-5 text-xs text-muted">Sample case-study figures and client scenarios are illustrative placeholders, not verified endorsements or published client results.</p>
-    </section>
-
-    <!-- Skills: add or remove tags to reflect tools you actively use. -->
-    <section id="skills" class="surface-soft border-y border-theme">
-      <div class="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-24">
-        <div class="reveal max-w-2xl">
-          <p class="text-sm font-semibold uppercase tracking-[.2em] accent-text">Skills & martech</p>
-          <h2 class="mt-4 font-display text-3xl font-semibold tracking-tight sm:text-4xl">The toolkit behind the work.</h2>
-          <p class="mt-4 text-muted leading-7">A hands-on stack for finding the audience, creating a useful message, and learning from what happens next.</p>
-        </div>
-        <div class="mt-10 grid gap-4 md:grid-cols-3">
-          <article class="reveal surface rounded-3xl border border-theme p-6">
-            <span class="flex h-11 w-11 items-center justify-center rounded-2xl accent-soft text-lg accent-text" aria-hidden="true">↗</span>
-            <h3 class="mt-5 font-semibold">Paid Acquisition</h3>
-            <div class="mt-4 flex flex-wrap gap-2"><span class="skill-tag">Meta Ads</span><span class="skill-tag">Google Search Ads</span><span class="skill-tag">Campaign testing</span><span class="skill-tag">Audience research</span></div>
-          </article>
-          <article class="reveal surface rounded-3xl border border-theme p-6">
-            <span class="flex h-11 w-11 items-center justify-center rounded-2xl accent-soft text-lg accent-text" aria-hidden="true">✳</span>
-            <h3 class="mt-5 font-semibold">Organic & Content</h3>
-            <div class="mt-4 flex flex-wrap gap-2"><span class="skill-tag">SEO</span><span class="skill-tag">Keyword research</span><span class="skill-tag">Canva</span><span class="skill-tag">Copywriting</span><span class="skill-tag">Social calendars</span></div>
-          </article>
-          <article class="reveal surface rounded-3xl border border-theme p-6">
-            <span class="flex h-11 w-11 items-center justify-center rounded-2xl accent-soft text-lg accent-text" aria-hidden="true">⌁</span>
-            <h3 class="mt-5 font-semibold">Analytics & Reporting</h3>
-            <div class="mt-4 flex flex-wrap gap-2"><span class="skill-tag">GA4</span><span class="skill-tag">Google Search Console</span><span class="skill-tag">Meta Business Suite</span><span class="skill-tag">Looker Studio</span></div>
-          </article>
         </div>
       </div>
-    </section>
-    <!-- Testimonials: sample quotes are placeholders; publish only with reviewer permission. -->
-    <section id="testimonials" class="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-24">
-      <div class="reveal flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
-        <div>
-          <p class="text-sm font-semibold uppercase tracking-[.2em] accent-text">Kind words</p>
-          <h2 class="mt-4 font-display text-3xl font-semibold tracking-tight sm:text-4xl">Good work is a team effort.</h2>
-        </div>
-        <button id="testimonial-open" class="focus-ring inline-flex items-center justify-center rounded-full border border-theme surface px-5 py-3 text-sm font-semibold transition hover:border-indigo-400" type="button">Submit a Testimonial <span class="ml-2 accent-text">＋</span></button>
-      </div>
-      <div class="mt-8 flex flex-wrap gap-2" role="group" aria-label="Filter testimonials">
-        <button class="testimonial-filter focus-ring rounded-full accent-bg px-4 py-2 text-xs font-semibold text-white" type="button" data-filter="all" aria-pressed="true">View all</button>
-        <button class="testimonial-filter focus-ring rounded-full border border-theme surface px-4 py-2 text-xs font-semibold text-muted" type="button" data-filter="manager" aria-pressed="false">Marketing managers</button>
-        <button class="testimonial-filter focus-ring rounded-full border border-theme surface px-4 py-2 text-xs font-semibold text-muted" type="button" data-filter="client" aria-pressed="false">Clients</button>
-        <button class="testimonial-filter focus-ring rounded-full border border-theme surface px-4 py-2 text-xs font-semibold text-muted" type="button" data-filter="team" aria-pressed="false">Team leads</button>
-      </div>
-      <div id="testimonial-grid" class="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3" aria-live="polite">
-        <article class="testimonial-card reveal surface rounded-3xl border border-theme p-6" data-category="manager">
-          <div class="flex gap-1 text-amber-500" aria-label="5 out of 5 stars">★★★★★</div>
-          <blockquote class="mt-5 text-sm leading-7 text-muted">“Arshdeep brings a thoughtful mix of curiosity and follow-through. She checks the numbers, asks good questions, and makes practical improvements without losing sight of the audience.”</blockquote>
-          <div class="mt-6 flex items-center gap-3 border-t border-theme pt-5">
-            <div class="flex h-10 w-10 items-center justify-center rounded-full accent-soft text-sm font-bold accent-text" aria-hidden="true">PM</div>
-            <div><p class="text-sm font-semibold">Priya Mehta</p><p class="mt-0.5 text-xs text-muted">Marketing Manager · Growth Studio</p></div>
-          </div>
-        </article>
-        <article class="testimonial-card reveal surface rounded-3xl border border-theme p-6" data-category="client">
-          <div class="flex gap-1 text-amber-500" aria-label="5 out of 5 stars">★★★★★</div>
-          <blockquote class="mt-5 text-sm leading-7 text-muted">“The campaign plan felt clear from day one. Arshdeep kept me updated, helped us test new creative, and explained what the results meant in plain language.”</blockquote>
-          <div class="mt-6 flex items-center gap-3 border-t border-theme pt-5">
-            <div class="flex h-10 w-10 items-center justify-center rounded-full accent-soft text-sm font-bold accent-text" aria-hidden="true">RS</div>
-            <div><p class="text-sm font-semibold">Rohan Sethi</p><p class="mt-0.5 text-xs text-muted">Founder · Northline Goods</p></div>
-          </div>
-        </article>
-        <article class="testimonial-card reveal surface rounded-3xl border border-theme p-6" data-category="team">
-          <div class="flex gap-1 text-amber-500" aria-label="5 out of 5 stars">★★★★★</div>
-          <blockquote class="mt-5 text-sm leading-7 text-muted">“A reliable, creative teammate who is eager to learn. She takes feedback well, communicates clearly, and brings real energy to every project.”</blockquote>
-          <div class="mt-6 flex items-center gap-3 border-t border-theme pt-5">
-            <div class="flex h-10 w-10 items-center justify-center rounded-full accent-soft text-sm font-bold accent-text" aria-hidden="true">AK</div>
-            <div><p class="text-sm font-semibold">Aman Khurana</p><p class="mt-0.5 text-xs text-muted">Team Lead · Brightside Digital</p></div>
-          </div>
-        </article>
-      </div>
-      <p class="mt-5 text-xs text-muted">Sample testimonial copy and names are illustrative placeholders. Replace them with approved, authentic feedback before publishing.</p>
-    </section>
 
-    <!-- Contact: update the email address and social profile URLs before publishing. -->
-    <section id="contact" class="surface-soft border-y border-theme">
-      <div class="mx-auto grid max-w-7xl gap-12 px-5 py-20 sm:px-8 sm:py-24 lg:grid-cols-[.85fr_1.15fr] lg:gap-20">
-        <div class="reveal">
-          <p class="text-sm font-semibold uppercase tracking-[.2em] accent-text">Let’s talk</p>
-          <h2 class="mt-4 max-w-lg font-display text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">Have a growth goal in mind?</h2>
-          <p class="mt-5 max-w-md leading-7 text-muted">Whether you’re hiring, building a campaign, or looking for a fresh audit, I’d love to hear what you’re working on.</p>
-          <div class="mt-8 flex flex-wrap items-center gap-3">
-            <a id="email-link" class="text-sm font-semibold accent-text hover:underline" href="mailto:hello@arshdeep.digital">hello@arshdeep.digital</a>
-            <button id="copy-email" class="focus-ring inline-flex items-center gap-2 rounded-full border border-theme surface px-4 py-2 text-xs font-semibold transition hover:border-indigo-400" type="button">
-              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>
-              <span>Copy Email</span>
-            </button>
-            <span id="copy-status" class="text-xs text-muted" role="status" aria-live="polite"></span>
-          </div>
-          <div class="mt-10 flex gap-5 text-sm text-muted">
-            <a class="hover:accent-text" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-            <a class="hover:accent-text" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
-            <a class="hover:accent-text" href="https://x.com/" target="_blank" rel="noopener noreferrer">X ↗</a>
-          </div>
-          <p class="mt-3 text-[10px] text-muted">Replace social links with your profile URLs.</p>
-        </div>
-        <form id="contact-form" class="reveal surface rounded-3xl border border-theme p-6 shadow-sm sm:p-8">
-          <div class="grid gap-5 sm:grid-cols-2">
-            <label class="text-sm font-medium">Name
-              <input class="form-field mt-2 w-full rounded-xl border border-theme surface px-4 py-3 text-sm" name="name" autocomplete="name" required placeholder="Your name">
-            </label>
-            <label class="text-sm font-medium">Email
-              <input class="form-field mt-2 w-full rounded-xl border border-theme surface px-4 py-3 text-sm" name="email" type="email" autocomplete="email" required placeholder="you@company.com">
-            </label>
-          </div>
-          <label class="mt-5 block text-sm font-medium">Inquiry Type
-            <select class="form-field mt-2 w-full rounded-xl border border-theme surface px-4 py-3 text-sm" name="inquiry" required>
-              <option value="" disabled selected>Select one</option>
-              <option>Full-Time Role</option>
-              <option>Freelance Project</option>
-              <option>Audit</option>
-            </select>
-          </label>
-          <label class="mt-5 block text-sm font-medium">Message
-            <textarea class="form-field mt-2 min-h-32 w-full resize-y rounded-xl border border-theme surface px-4 py-3 text-sm" name="message" required placeholder="A little about what you need..."></textarea>
-          </label>
-          <button class="focus-ring mt-6 inline-flex w-full items-center justify-center rounded-full accent-bg px-6 py-3.5 text-sm font-semibold text-white transition hover:opacity-90 sm:w-auto" type="submit">Send an inquiry <span class="ml-2">↗</span></button>
-          <p class="mt-3 text-xs leading-5 text-muted">This sample form opens your email app; it does not store or send information to a server.</p>
-          <p id="contact-status" class="mt-3 text-sm font-medium accent-text" role="status" aria-live="polite"></p>
-        </form>
-      </div>
-    </section>
-  </main>
-
-  <footer class="mx-auto flex max-w-7xl flex-col gap-3 px-5 py-7 text-xs text-muted sm:flex-row sm:items-center sm:justify-between sm:px-8">
-    <p>© <span id="year"></span> Arshdeep Kaur. Built with intention.</p>
-    <a class="hover:accent-text" href="#home">Back to top ↑</a>
-  </footer>
-
-  <!-- Accessible detail dialogs keep the page dependency-free and easy to customize. -->
-  <dialog id="case-dialog" class="dialog-backdrop surface w-[min(92vw,680px)] rounded-3xl border border-theme p-0 shadow-2xl">
-    <div class="p-6 sm:p-9">
-      <div class="flex items-start justify-between gap-4">
-        <div><p id="case-category" class="text-xs font-semibold uppercase tracking-[.16em] accent-text"></p><h2 id="case-title" class="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl"></h2></div>
-        <button class="dialog-close focus-ring rounded-full border border-theme p-2 text-muted hover:text-main" type="button" aria-label="Close case study"><span aria-hidden="true">✕</span></button>
-      </div>
-      <div id="case-body" class="mt-7 space-y-5 text-sm leading-7 text-muted"></div>
-      <div id="case-results" class="mt-7 flex flex-wrap gap-2"></div>
-      <p class="mt-7 text-xs text-muted">Illustrative sample case study. Replace with your own approved project details and verified outcomes.</p>
     </div>
-  </dialog>
+  </section>
 
-  <dialog id="testimonial-dialog" class="dialog-backdrop surface w-[min(92vw,560px)] rounded-3xl border border-theme p-0 shadow-2xl">
-    <form id="testimonial-form" class="p-6 sm:p-8">
-      <div class="flex items-start justify-between gap-4">
-        <div><p class="text-xs font-semibold uppercase tracking-[.16em] accent-text">Share your experience</p><h2 class="mt-2 text-2xl font-semibold">Submit a Testimonial</h2></div>
-        <button class="dialog-close focus-ring rounded-full border border-theme p-2 text-muted hover:text-main" type="button" aria-label="Close testimonial form"><span aria-hidden="true">✕</span></button>
+  <!-- 3. ABOUT & 1-YEAR EXPERIENCE SNAPSHOT -->
+  <section id="about" class="py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto reveal">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      <div class="lg:col-span-6">
+        <p class="text-xs font-bold uppercase tracking-widest text-brand-600 dark:text-brand-400">About Me</p>
+        <h2 class="mt-2 font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+          One year of hands-on execution—no fluff, just testing &amp; learning fast.
+        </h2>
+        <p class="mt-4 text-slate-600 dark:text-slate-300 leading-relaxed">
+          Over my first year in digital marketing, I’ve worked closely on real campaign launches, creative A/B testing, keyword research, and landing page improvements. I enjoy connecting creative hooks with data from GA4 and ad managers so every rupee spent has a clear reason behind it.
+        </p>
+        <p class="mt-3 text-slate-600 dark:text-slate-300 leading-relaxed">
+          Whether it’s cutting wasted ad spend on underperforming ad sets or fixing on-page SEO basics that bring steady search traffic, I focus on clean tracking and consistent weekly iteration.
+        </p>
       </div>
-      <p class="mt-3 text-sm leading-6 text-muted">Preview how a review card looks. This demo adds it to the page only; it is not saved or published.</p>
-      <div class="mt-6 grid gap-4 sm:grid-cols-2">
-        <label class="text-sm font-medium">Reviewer name<input class="form-field mt-2 w-full rounded-xl border border-theme surface px-4 py-3 text-sm" name="reviewer" required maxlength="60" placeholder="Name"></label>
-        <label class="text-sm font-medium">Designation & company<input class="form-field mt-2 w-full rounded-xl border border-theme surface px-4 py-3 text-sm" name="role" required maxlength="90" placeholder="Role · Company"></label>
+
+      <!-- Experience Timeline Card -->
+      <div class="lg:col-span-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 sm:p-7 shadow-xs">
+        <div class="flex items-center justify-between flex-wrap gap-2 pb-4 border-b border-slate-100 dark:border-slate-800">
+          <div>
+            <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Digital Marketing Executive / Associate</h3>
+            <p class="text-sm text-slate-500 dark:text-slate-400">Past 12 Months • Hands-On Growth &amp; Campaigns</p>
+          </div>
+          <span class="px-3 py-1 text-xs font-semibold rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-300">
+            1 Yr Experience
+          </span>
+        </div>
+        <ul class="mt-5 space-y-3.5 text-sm text-slate-600 dark:text-slate-300">
+          <li class="flex items-start gap-2.5">
+            <span class="mt-1.5 w-2 h-2 rounded-full bg-brand-600 shrink-0"></span>
+            <span>Managed Meta &amp; Google Search ad sets, testing audience segments, hooks, and landing pages to lower CPA.</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="mt-1.5 w-2 h-2 rounded-full bg-brand-600 shrink-0"></span>
+            <span>Conducted keyword research, on-page SEO optimization, and content calendars for steady organic traffic growth.</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="mt-1.5 w-2 h-2 rounded-full bg-brand-600 shrink-0"></span>
+            <span>Tracked CTR, conversions, and user drop-offs in GA4 and Search Console to share weekly performance summaries.</span>
+          </li>
+        </ul>
       </div>
-      <label class="mt-4 block text-sm font-medium">Relationship
-        <select class="form-field mt-2 w-full rounded-xl border border-theme surface px-4 py-3 text-sm" name="category" required>
-          <option value="manager">Marketing manager</option><option value="client">Client</option><option value="team">Team lead</option>
-        </select>
-      </label>
-      <label class="mt-4 block text-sm font-medium">Your review
-        <textarea class="form-field mt-2 min-h-28 w-full rounded-xl border border-theme surface px-4 py-3 text-sm" name="quote" required maxlength="500" placeholder="Write a short note..."></textarea>
-      </label>
-      <label class="mt-4 block text-sm font-medium">Rating
-        <select class="form-field mt-2 w-full rounded-xl border border-theme surface px-4 py-3 text-sm" name="rating" required>
-          <option value="5">5 stars</option><option value="4">4 stars</option><option value="3">3 stars</option><option value="2">2 stars</option><option value="1">1 star</option>
-        </select>
-      </label>
-      <div class="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
-        <button class="dialog-close focus-ring rounded-full border border-theme px-5 py-3 text-sm font-semibold" type="button">Cancel</button>
-        <button class="focus-ring rounded-full accent-bg px-5 py-3 text-sm font-semibold text-white" type="submit">Add preview</button>
+    </div>
+  </section>
+
+  <!-- 4. FEATURED CASE STUDIES -->
+  <section id="work" class="py-20 px-4 sm:px-6 lg:px-8 bg-slate-100/70 dark:bg-slate-900/40 border-y border-slate-200/80 dark:border-slate-800/80 reveal">
+    <div class="max-w-6xl mx-auto">
+      <div class="max-w-2xl mb-12">
+        <p class="text-xs font-bold uppercase tracking-widest text-brand-600 dark:text-brand-400">Case Studies</p>
+        <h2 class="mt-2 font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+          Selected campaigns &amp; growth projects
+        </h2>
+        <p class="mt-2 text-slate-600 dark:text-slate-300 text-sm sm:text-base">
+          Click any project card to view the full breakdown of the challenge, strategy, execution, and results.
+        </p>
       </div>
-    </form>
-  </dialog>
 
-  <script>
-    // Sample case-study details are centralized here for quick editing.
-    const caseStudies = {
-      d2c: {
-        category: "Paid acquisition · E-commerce",
-        title: "Local D2C Brand Meta Ads Scaling",
-        challenge: "An emerging product line had inconsistent purchase volume, and early campaigns were spending without a reliable path to efficient acquisition.",
-        approach: "Reviewed existing campaign and audience signals, grouped creative by hook, and ran focused tests against purchase intent. Weekly checks helped move spend toward the combinations generating stronger returns while keeping a close eye on frequency.",
-        learning: "The clearest creative story outperformed broad messaging. Separating prospecting from retargeting made the next optimisation decision easier to explain and act on.",
-        results: ["3.8x average ROAS", "22% lower cost per acquisition", "12 creative variations tested"]
-      },
-      seo: {
-        category: "Organic growth · Local services",
-        title: "Service Business Organic Search Lift",
-        challenge: "A local service business relied heavily on branded referrals, while its useful expertise was difficult to discover through non-branded search.",
-        approach: "Mapped customer questions to keyword intent, refreshed priority service pages with clear headings and internal links, and planned useful supporting articles. Google Search Console and GA4 provided a regular view of visibility and engagement.",
-        learning: "Consistent, specific content gave the business more ways to be found. Small technical and on-page improvements were easier to sustain when tied to one clear search intent at a time.",
-        results: ["145% more organic reach", "18 priority terms tracked", "6 pages refreshed"]
-      },
-      social: {
-        category: "Social media · Lead generation",
-        title: "Social Media Lead-Gen Funnel",
-        challenge: "Social posts sparked engagement, but the path from an interested viewer to a qualified enquiry felt unclear.",
-        approach: "Aligned short-form educational posts with a single, relevant offer, simplified the lead form, and clarified the follow-up message. Creative and landing-page changes were reviewed against enquiry quality as well as volume.",
-        learning: "A consistent message between the post and the offer helped reduce friction. Tracking qualified enquiries—not just clicks—kept the team focused on business value.",
-        results: ["41% more enquiries", "30% lower cost per lead", "3-step follow-up journey"]
-      }
-    };
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Case Study 1 -->
+        <article class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 flex flex-col justify-between hover:border-brand-500/60 transition">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-300">
+                Meta Ads • D2C
+              </span>
+              <span class="text-xs font-bold text-emerald-600 dark:text-emerald-400">3.8x ROAS</span>
+            </div>
+            <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Scaling Paid Social for a Local Skincare Brand</h3>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">
+              <strong>Challenge:</strong> High cost per purchase and ad fatigue across broad audiences.
+            </p>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">
+              <strong>Action:</strong> Split prospecting vs. retargeting funnels and tested short-form UGC hooks weekly.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+            <span class="text-xs font-semibold text-slate-700 dark:text-slate-300">-28% Cost / Purchase</span>
+            <button type="button" onclick="openCaseModal(0)" class="text-sm font-semibold text-brand-600 dark:text-brand-400 hover:underline">
+              Read Breakdown →
+            </button>
+          </div>
+        </article>
 
-    const root = document.documentElement;
-    const themeToggle = document.getElementById("theme-toggle");
-    const themeIcon = document.getElementById("theme-icon");
-    const menuToggle = document.getElementById("menu-toggle");
-    const mobileMenu = document.getElementById("mobile-menu");
-    const caseDialog = document.getElementById("case-dialog");
-    const testimonialDialog = document.getElementById("testimonial-dialog");
+        <!-- Case Study 2 -->
+        <article class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 flex flex-col justify-between hover:border-brand-500/60 transition">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-300">
+                SEO &amp; Content
+              </span>
+              <span class="text-xs font-bold text-emerald-600 dark:text-emerald-400">+145% Traffic</span>
+            </div>
+            <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Organic Search Growth for a Service Business</h3>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">
+              <strong>Challenge:</strong> Minimal non-branded search traffic and thin service pages.
+            </p>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">
+              <strong>Action:</strong> Mapped high-intent local/service keywords, improved title tags, and published helpful guides.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+            <span class="text-xs font-semibold text-slate-700 dark:text-slate-300">18 Top-10 Keywords</span>
+            <button type="button" onclick="openCaseModal(1)" class="text-sm font-semibold text-brand-600 dark:text-brand-400 hover:underline">
+              Read Breakdown →
+            </button>
+          </div>
+        </article>
 
-    function setTheme(isDark) {
-      root.classList.toggle("dark", isDark);
-      themeToggle.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
-      themeIcon.innerHTML = isDark
-        ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" stroke-linecap="round"/>'
-        : '<path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.6 8.6 0 1 0 20.2 15.1Z" stroke-linecap="round" stroke-linejoin="round"/>';
-      document.querySelector('meta[name="theme-color"]').content = isDark ? "#0b1020" : "#fafafa";
-    }
-    themeToggle.addEventListener("click", () => setTheme(!root.classList.contains("dark")));
+        <!-- Case Study 3 -->
+        <article class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 flex flex-col justify-between hover:border-brand-500/60 transition">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-300">
+                Google Ads &amp; CRO
+              </span>
+              <span class="text-xs font-bold text-emerald-600 dark:text-emerald-400">-34% CPL</span>
+            </div>
+            <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Lead Generation Funnel &amp; Landing Page Cleanup</h3>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">
+              <strong>Challenge:</strong> Search clicks weren’t converting into qualified inquiry forms.
+            </p>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">
+              <strong>Action:</strong> Added negative keywords, tightened ad-to-page messaging, and simplified form fields.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+            <span class="text-xs font-semibold text-slate-700 dark:text-slate-300">+42% Form Conversion</span>
+            <button type="button" onclick="openCaseModal(2)" class="text-sm font-semibold text-brand-600 dark:text-brand-400 hover:underline">
+              Read Breakdown →
+            </button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
 
-    menuToggle.addEventListener("click", () => {
-      const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
-      menuToggle.setAttribute("aria-expanded", String(!isOpen));
-      menuToggle.setAttribute("aria-label", isOpen ? "Open navigation menu" : "Close navigation menu");
-      mobileMenu.classList.toggle("hidden", isOpen);
-      document.body.classList.toggle("menu-open", !isOpen);
-    });
-    document.querySelectorAll(".mobile-link").forEach(link => link.addEventListener("click", () => {
-      mobileMenu.classList.add("hidden");
-      menuToggle.setAttribute("aria-expanded", "false");
-      menuToggle.setAttribute("aria-label", "Open navigation menu");
-      document.body.classList.remove("menu-open");
-    }));
-
-    document.querySelectorAll(".case-open").forEach(button => button.addEventListener("click", () => {
-      const study = caseStudies[button.dataset.case];
-      if (!study) return;
-      document.getElementById("case-category").textContent = study.category;
-      document.getElementById("case-title").textContent = study.title;
-      const body = document.getElementById("case-body");
-      body.replaceChildren();
-      [["Challenge", study.challenge], ["Approach", study.approach], ["What I learned", study.learning]].forEach(([heading, copy]) => {
-        const paragraph = document.createElement("p");
-        const strong = document.createElement("strong");
-        strong.className = "text-main";
-        strong.textContent = heading + ": ";
-        paragraph.append(strong, document.createTextNode(copy));
-        body.append(paragraph);
-      });
-      const results = document.getElementById("case-results");
-      results.replaceChildren();
-      study.results.forEach(result => {
-        const badge = document.createElement("span");
-        badge.className = "rounded-lg accent-soft px-3 py-2 text-xs font-semibold accent-text";
-        badge.textContent = result;
-        results.append(badge);
-      });
-      caseDialog.showModal();
-    }));
-
-    document.querySelectorAll(".dialog-close").forEach(button => button.addEventListener("click", () => button.closest("dialog").close()));
-    [caseDialog, testimonialDialog].forEach(dialog => dialog.addEventListener("click", event => {
-      if (event.target === dialog) dialog.close();
-    }));
-
-    // Filtering works for both the sample cards and locally-added testimonial previews.
-    document.querySelectorAll(".testimonial-filter").forEach(button => button.addEventListener("click", () => {
-      const selected = button.dataset.filter;
-      document.querySelectorAll(".testimonial-filter").forEach(filterButton => {
-        const active = filterButton === button;
-        filterButton.setAttribute("aria-pressed", String(active));
-        filterButton.classList.toggle("accent-bg", active);
-        filterButton.classList.toggle("text-white", active);
-        filterButton.classList.toggle("border", !active);
-        filterButton.classList.toggle("border-theme", !active);
-        filterButton.classList.toggle("surface", !active);
-        filterButton.classList.toggle("text-muted", !active);
-      });
-      document.querySelectorAll(".testimonial-card").forEach(card => {
-        card.hidden = selected !== "all" && card.dataset.category !== selected;
-      });
-    }));
-
-    document.getElementById("testimonial-open").addEventListener("click", () => testimonialDialog.showModal());
-    document.getElementById("testimonial-form").addEventListener("submit", event => {
-      event.preventDefault();
-      const form = event.currentTarget;
-      const values = new FormData(form);
-      const name = String(values.get("reviewer")).trim();
-      const role = String(values.get("role")).trim();
-      const quote = String(values.get("quote")).trim();
-      if (!name || !role || !quote) return;
-      const rating = Math.min(5, Math.max(1, Number(values.get("rating")) || 5));
-      const card = document.createElement("article");
-      card.className = "testimonial-card reveal is-visible surface rounded-3xl border border-theme p-6";
-      card.dataset.category = String(values.get("category"));
-      const stars = document.createElement("div");
-      stars.className = "flex gap-1 text-amber-500";
-      stars.setAttribute("aria-label", rating + " out of 5 stars");
-      stars.textContent = "★".repeat(rating) + "☆".repeat(5 - rating);
-      const blockquote = document.createElement("blockquote");
-      blockquote.className = "mt-5 text-sm leading-7 text-muted";
-      blockquote.textContent = "“" + quote + "”";
-      const attribution = document.createElement("div");
-      attribution.className = "mt-6 border-t border-theme pt-5";
-      const reviewer = document.createElement("p");
-      reviewer.className = "text-sm font-semibold";
-      reviewer.textContent = name;
-      const designation = document.createElement("p");
-      designation.className = "mt-0.5 text-xs text-muted";
-      designation.textContent = role;
-      attribution.append(reviewer, designation);
-      card.append(stars, blockquote, attribution);
-      document.getElementById("testimonial-grid").prepend(card);
-      form.reset();
-      testimonialDialog.close();
-      document.querySelector('.testimonial-filter[data-filter="all"]').click();
-    });
-
-    // The sample form uses mailto so no visitor data is sent to or stored by this page.
-    document.getElementById("contact-form").addEventListener("submit", event => {
-      event.preventDefault();
-      const form = event.currentTarget;
-      const fields = new FormData(form);
-      const subject = encodeURIComponent("Portfolio inquiry: " + String(fields.get("inquiry")));
-      const body = encodeURIComponent(
-        "Name: " + String(fields.get("name")) + "\nEmail: " + String(fields.get("email")) +
-        "\nInquiry: " + String(fields.get("inquiry")) + "\n\n" + String(fields.get("message"))
-      );
-      document.getElementById("contact-status").textContent = "Opening your email app…";
-      window.location.href = "mailto:hello@arshdeep.digital?subject=" + subject + "&body=" + body;
-    });
-
-    document.getElementById("copy-email").addEventListener("click", async () => {
-      const email = document.getElementById("email-link").textContent.trim();
-      const status = document.getElementById("copy-status");
-      try {
-        await navigator.clipboard.writeText(email);
-        status.textContent = "Email copied";
-      } catch {
-        const temporaryInput = document.createElement("textarea");
-        temporaryInput.value = email;
-        temporaryInput.setAttribute("readonly", "");
-        temporaryInput.style.position = "fixed";
-        temporaryInput.style.opacity = "0";
-        document.body.append(temporaryInput);
-        temporaryInput.select();
-        const copied = document.execCommand("copy");
-        temporaryInput.remove();
-        status.textContent = copied ? "Email copied" : "Copy unavailable — select the email address above.";
-      }
-      window.setTimeout(() => { status.textContent = ""; }, 3000);
-    });
-
-    // Generates an editable text resume because this single-file site has no attached document.
-    document.getElementById("resume-download").addEventListener("click", () => {
-      const resume = [
-        "ARSHDEEP KAUR — DIGITAL MARKETER",
-        "Email: hello@arshdeep.digital | LinkedIn: https://www.linkedin.com/",
-        "",
-        "PROFILE",
-        "Early-career digital marketer with 1 year of hands-on execution across paid ads, SEO, and social media. Combines creative testing with analytics to improve campaign performance.",
-        "",
-        "EXPERIENCE",
-        "Digital Marketing Associate | Growth Studio | May 2025 – Present",
-        "- Support Meta Ads and Google Search campaigns focused on measurable growth.",
-        "- Conduct keyword research, on-page SEO updates, and content planning.",
-        "- Review performance in GA4 and advertising dashboards; share optimisation ideas.",
-        "",
-        "CORE SKILLS",
-        "Meta Ads, Google Search Ads, SEO, Keyword Research, Canva, Copywriting, GA4, Google Search Console, Meta Business Suite",
-        "",
-        "PORTFOLIO METRICS",
-        "1+ year experience | 12+ campaigns managed | Sample metrics shown on portfolio are illustrative placeholders.",
-        "",
-        "Please replace all sample details and contact links with verified information."
-      ].join("\n");
-      const file = new Blob([resume], { type: "text/plain;charset=utf-8" });
-      const url = URL.createObjectURL(file);
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = "Arshdeep-Kaur-Resume.txt";
-      document.body.append(link);
-      link.click();
-      link.remove();
-      URL.revokeObjectURL(url);
-    });
-
-    document.getElementById("year").textContent = new Date().getFullYear();
-
-    // Reveal-on-scroll is progressive enhancement; content stays visible without IntersectionObserver.
-    if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      document.documentElement.classList.add("reveal-ready");
-      const revealObserver = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            revealObserver.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.12 });
-      document.querySelectorAll(".reveal").forEach(element => revealObserver.observe(element));
-    }
-  </script>
-</body>
-</html>
+  <!-- 5. SKILLS & MARTECH STACK -->
+  <section id="skills" class="py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto reveal">
+    <div class="max-w-2xl mb-12">
+      <p class="text-xs font-bold uppercase tracking-widest text-brand-600 dark:text-brand-400">Skills &amp; Tools</p>
+      <h2 class="mt-2 font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
