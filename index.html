@@ -36,12 +36,10 @@
     };
   </script>
 
-  <!-- Custom Styles -->
   <style>
     /* =====================================================================
        HERO LEFT BACKGROUND IMAGE
-       Replace 'hero-bg.jpg' below with your exact image filename or link
-       (e.g., url('images/my-photo.png') or url('https://...'))
+       Replace 'hero-bg.jpg' with your exact image filename or link
        ===================================================================== */
     .hero-left-bg {
       background-image:
@@ -52,26 +50,13 @@
       background-position: center;
       background-repeat: no-repeat;
     }
-
-    /* Smooth Scroll Reveal */
-    .reveal {
-      opacity: 0;
-      transform: translateY(16px);
-      transition: opacity 0.55s ease, transform 0.55s ease;
-    }
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
   </style>
 </head>
 
 <body class="bg-[#FAFAFA] text-[#0F172A] dark:bg-slate-950 dark:text-slate-100 antialiased transition-colors duration-300">
 
-  <!-- =====================================================================
-       1. NAVIGATION BAR
-       ===================================================================== -->
-  <header class="sticky top-0 z-40 backdrop-blur-md bg-[#FAFAFA]/85 dark:bg-slate-950/85 border-b border-slate-200/80 dark:border-slate-800/80">
+  <!-- 1. NAVIGATION BAR -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-[#FAFAFA]/90 dark:bg-slate-950/90 border-b border-slate-200/80 dark:border-slate-800/80">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
       <a href="#" class="font-display font-extrabold text-xl tracking-tight text-slate-900 dark:text-white">
         Arshdeep<span class="text-brand-600 dark:text-brand-500">.digital</span>
@@ -86,7 +71,6 @@
       </nav>
 
       <div class="flex items-center gap-3">
-        <!-- Theme Switcher -->
         <button id="theme-toggle" type="button" aria-label="Toggle dark mode"
           class="p-2 rounded-lg border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-900 transition">
           <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -102,7 +86,6 @@
           Hire Me
         </a>
 
-        <!-- Mobile Menu Button -->
         <button id="mobile-menu-btn" type="button" aria-label="Open menu"
           class="md:hidden p-2 rounded-lg text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-900">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -112,7 +95,6 @@
       </div>
     </div>
 
-    <!-- Mobile Menu -->
     <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-[#FAFAFA] dark:bg-slate-950 px-4 py-4 space-y-3 text-sm font-medium">
       <a href="#skills" class="block py-1 text-slate-700 dark:text-slate-300">Skills</a>
       <a href="#work" class="block py-1 text-slate-700 dark:text-slate-300">Case Studies</a>
@@ -122,15 +104,13 @@
     </div>
   </header>
 
-  <!-- =====================================================================
-       2. HERO SECTION (LEFT BACKGROUND IMAGE + RIGHT VALUE PROPOSITION)
-       ===================================================================== -->
+  <!-- 2. HERO SECTION -->
   <section class="relative overflow-hidden border-b border-slate-200/80 dark:border-slate-800/80">
-    <div class="grid grid-cols-1 lg:grid-cols-12 min-h-[580px] lg:min-h-[630px]">
+    <div class="grid grid-cols-1 lg:grid-cols-12 min-h-[560px] lg:min-h-[620px]">
 
       <!-- LEFT COLUMN: BACKGROUND IMAGE -->
       <div class="hero-left-bg relative lg:col-span-5 min-h-[340px] sm:min-h-[420px] lg:min-h-full flex items-end p-6 sm:p-8">
-        <div class="w-full bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border border-slate-200/70 dark:border-slate-700/70 rounded-xl px-4 py-3.5 shadow-sm">
+        <div class="w-full bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border border-slate-200/70 dark:border-slate-700/70 rounded-xl px-4 py-3.5 shadow-sm">
           <p class="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">
             Digital Marketer • 1+ Year Hands-On Experience
           </p>
@@ -140,7 +120,7 @@
         </div>
       </div>
 
-      <!-- RIGHT COLUMN: HEADLINE, BIO & METRICS -->
+      <!-- RIGHT COLUMN: HEADLINE & STATS -->
       <div class="lg:col-span-7 flex items-center px-4 sm:px-8 lg:px-14 py-12 lg:py-16">
         <div class="max-w-xl mx-auto lg:mx-0">
           <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-brand-50 text-brand-700 dark:bg-brand-950/80 dark:text-brand-300 border border-brand-200/70 dark:border-brand-800/70 mb-5">
@@ -167,7 +147,6 @@
             </a>
           </div>
 
-          <!-- Quick Proof Bar -->
           <div class="mt-10 pt-7 border-t border-slate-200 dark:border-slate-800 grid grid-cols-3 gap-4 sm:gap-6">
             <div>
               <p class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">3.8x</p>
@@ -188,10 +167,8 @@
     </div>
   </section>
 
-  <!-- =====================================================================
-       3. CORE SKILLS & MARTECH STACK
-       ===================================================================== -->
-  <section id="skills" class="py-18 pt-20 pb-16 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto reveal">
+  <!-- 3. CORE SKILLS & MARTECH STACK -->
+  <section id="skills" class="py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
     <div class="max-w-2xl mb-10">
       <p class="text-xs font-bold uppercase tracking-widest text-brand-600 dark:text-brand-400">Core Capabilities</p>
       <h2 class="mt-2 font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
@@ -232,10 +209,8 @@
     </div>
   </section>
 
-  <!-- =====================================================================
-       4. FEATURED CASE STUDIES
-       ===================================================================== -->
-  <section id="work" class="py-20 px-4 sm:px-6 lg:px-8 bg-slate-100/70 dark:bg-slate-900/40 border-y border-slate-200/80 dark:border-slate-800/80 reveal">
+  <!-- 4. FEATURED CASE STUDIES -->
+  <section id="work" class="py-20 px-4 sm:px-6 lg:px-8 bg-slate-100/70 dark:bg-slate-900/40 border-y border-slate-200/80 dark:border-slate-800/80">
     <div class="max-w-6xl mx-auto">
       <div class="max-w-2xl mb-12">
         <p class="text-xs font-bold uppercase tracking-widest text-brand-600 dark:text-brand-400">Featured Work</p>
@@ -247,16 +222,12 @@
         </p>
       </div>
 
-      <div id="case-studies-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <!-- Populated cleanly via JS array at the bottom -->
-      </div>
+      <div id="case-studies-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
     </div>
   </section>
 
-  <!-- =====================================================================
-       5. TESTIMONIALS (WITH INTERACTIVE ADD REVIEW MODAL)
-       ===================================================================== -->
-  <section id="testimonials" class="py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto reveal">
+  <!-- 5. TESTIMONIALS -->
+  <section id="testimonials" class="py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
       <div>
         <p class="text-xs font-bold uppercase tracking-widest text-brand-600 dark:text-brand-400">Testimonials</p>
@@ -271,15 +242,11 @@
       </button>
     </div>
 
-    <div id="testimonials-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
-      <!-- Populated cleanly via JS array at the bottom -->
-    </div>
+    <div id="testimonials-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
   </section>
 
-  <!-- =====================================================================
-       6. ABOUT & 1-YEAR EXPERIENCE SNAPSHOT
-       ===================================================================== -->
-  <section id="about" class="py-20 px-4 sm:px-6 lg:px-8 bg-slate-100/70 dark:bg-slate-900/40 border-y border-slate-200/80 dark:border-slate-800/80 reveal">
+  <!-- 6. ABOUT & 1-YEAR EXPERIENCE SNAPSHOT -->
+  <section id="about" class="py-20 px-4 sm:px-6 lg:px-8 bg-slate-100/70 dark:bg-slate-900/40 border-y border-slate-200/80 dark:border-slate-800/80">
     <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
       <div class="lg:col-span-6">
         <p class="text-xs font-bold uppercase tracking-widest text-brand-600 dark:text-brand-400">Experience &amp; Approach</p>
@@ -319,10 +286,8 @@
     </div>
   </section>
 
-  <!-- =====================================================================
-       7. CONTACT & FOOTER
-       ===================================================================== -->
-  <section id="contact" class="py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto reveal">
+  <!-- 7. CONTACT & FOOTER -->
+  <section id="contact" class="py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
       <div class="lg:col-span-5">
         <p class="text-xs font-bold uppercase tracking-widest text-brand-600 dark:text-brand-400">Contact</p>
@@ -363,4 +328,273 @@
             <div>
               <label for="email" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Email Address</label>
               <input id="email" type="email" required placeholder="aman@company.com"
-                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm focus:outline-none focus:ring
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+            </div>
+          </div>
+
+          <div>
+            <label for="inquiry" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Inquiry Type</label>
+            <select id="inquiry"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+              <option value="Full-Time Role">Full-Time Digital Marketing Role</option>
+              <option value="Freelance Project">Freelance Ads / SEO Project</option>
+              <option value="Account Audit">Quick Ad / Analytics Review</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="message" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Message</label>
+            <textarea id="message" rows="4" required placeholder="Share a quick overview of your goals or role..."
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"></textarea>
+          </div>
+
+          <button type="submit"
+            class="w-full sm:w-auto px-6 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold shadow-sm transition">
+            Send Message
+          </button>
+
+          <p id="form-status" class="text-sm font-medium text-emerald-600 dark:text-emerald-400 hidden"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="border-t border-slate-200 dark:border-slate-800 py-8 px-4 text-center text-xs text-slate-500 dark:text-slate-400">
+    <p>© <span id="year"></span> Arshdeep Kaur. Built for GitHub Pages &amp; Vercel.</p>
+  </footer>
+
+  <!-- 8. MODALS -->
+  <div id="case-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-xs p-4" onclick="toggleModal('case-modal', false)">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-lg w-full p-6 shadow-xl" onclick="event.stopPropagation()">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <span id="modal-tag" class="text-xs font-semibold px-2.5 py-1 rounded-md bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-300"></span>
+          <h3 id="modal-title" class="mt-2 font-display font-bold text-xl text-slate-900 dark:text-white"></h3>
+        </div>
+        <button type="button" onclick="toggleModal('case-modal', false)" class="text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 text-xl leading-none">✕</button>
+      </div>
+      <div id="modal-body" class="mt-4 space-y-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed"></div>
+      <div class="mt-6 flex justify-end">
+        <button type="button" onclick="toggleModal('case-modal', false)" class="px-4 py-2 rounded-xl bg-brand-600 text-white text-sm font-semibold">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="testimonial-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-xs p-4" onclick="toggleModal('testimonial-modal', false)">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-md w-full p-6 shadow-xl" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Add a Testimonial</h3>
+        <button type="button" onclick="toggleModal('testimonial-modal', false)" class="text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 text-xl leading-none">✕</button>
+      </div>
+      <form id="testimonial-form" onsubmit="handleAddTestimonial(event)" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Reviewer Name</label>
+          <input id="rev-name" type="text" required placeholder="Priya Mehta"
+            class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Role &amp; Company</label>
+          <input id="rev-role" type="text" required placeholder="Brand Manager • GlowCraft"
+            class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Rating</label>
+          <select id="rev-rating" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm">
+            <option value="★★★★★">5 Stars (★★★★★)</option>
+            <option value="★★★★☆">4 Stars (★★★★☆)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Feedback</label>
+          <textarea id="rev-quote" rows="3" required placeholder="Share feedback about working together..."
+            class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm"></textarea>
+        </div>
+        <div class="pt-2 flex justify-end gap-2">
+          <button type="button" onclick="toggleModal('testimonial-modal', false)" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-sm font-medium">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold">Publish</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       9. PORTFOLIO DATA (EDIT YOUR CASE STUDIES & TESTIMONIALS HERE)
+       ===================================================================== -->
+  <script>
+    const caseStudies = [
+      {
+        tag: 'Meta Ads • D2C',
+        metricBadge: '3.8x ROAS',
+        footerStat: '-28% Cost / Purchase',
+        title: 'Scaling Paid Social for a Local Skincare Brand',
+        challenge: 'High cost per purchase and creative fatigue across broad ad sets.',
+        action: 'Split prospecting vs. retargeting funnels and tested short-form UGC hooks weekly.',
+        strategy: 'Separated top-of-funnel discovery from bottom-of-funnel retargeting and introduced structured weekly creative testing.',
+        execution: 'Launched 6 short-form hook variations, paused low-CTR creatives after 4 days of spend, and shifted budget toward top angles.',
+        results: 'Achieved 3.8x average ROAS and reduced cost per purchase by 28%.'
+      },
+      {
+        tag: 'SEO & Content',
+        metricBadge: '+145% Traffic',
+        footerStat: '18 Top-10 Keywords',
+        title: 'Organic Search Growth for a Service Business',
+        challenge: 'Minimal non-branded search impressions and thin service pages.',
+        action: 'Mapped high-intent service keywords, improved title tags, and published helpful guides.',
+        strategy: 'Targeted commercial and informational search queries aligned with real customer intent.',
+        execution: 'Optimized titles/meta descriptions, added internal links across blog posts, and tracked rankings in Search Console.',
+        results: 'Grew organic reach by +145% and ranked 18 target keywords in the top 10.'
+      },
+      {
+        tag: 'Google Ads & CRO',
+        metricBadge: '-34% CPL',
+        footerStat: '+42% Form Conversion',
+        title: 'Lead Generation Funnel & Landing Page Cleanup',
+        challenge: 'Search clicks weren’t converting into qualified inquiry forms.',
+        action: 'Added negative keywords, tightened ad-to-page copy, and simplified form fields.',
+        strategy: 'Improve keyword relevance and align landing page clarity with exact search intent.',
+        execution: 'Filtered irrelevant search terms, moved social proof above the fold, and trimmed unnecessary form inputs.',
+        results: 'Lowered cost per lead by 34% and lifted form conversion rate by +42%.'
+      }
+    ];
+
+    const initialTestimonials = [
+      {
+        rating: '★★★★★',
+        quote: 'Arshdeep brought great energy and structure to our daily ad tracking. Within two months of testing new creatives and tightening audiences, our cost per lead dropped noticeably.',
+        name: 'Rohan Verma',
+        role: 'Growth Manager • Northstar Commerce'
+      },
+      {
+        rating: '★★★★★',
+        quote: 'Reliable, responsive, and easy to work with. She cleaned up our search keywords, fixed basic on-page SEO gaps, and gave clear weekly updates without jargon.',
+        name: 'Meera Nair',
+        role: 'Founder • Studio Loom'
+      },
+      {
+        rating: '★★★★★',
+        quote: 'Very quick to pick up GA4 reporting and campaign experiments. Whenever a creative underperformed, she already had two fresh variations lined up to test.',
+        name: 'Karan Gill',
+        role: 'Marketing Lead • UrbanCart'
+      }
+    ];
+
+    function renderCaseStudies() {
+      const grid = document.getElementById('case-studies-grid');
+      grid.innerHTML = caseStudies.map((item, idx) => `
+        <article class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 flex flex-col justify-between hover:border-brand-500/60 transition">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-300">${item.tag}</span>
+              <span class="text-xs font-bold text-emerald-600 dark:text-emerald-400">${item.metricBadge}</span>
+            </div>
+            <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">${item.title}</h3>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-300"><strong>Challenge:</strong> ${item.challenge}</p>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-300"><strong>Action:</strong> ${item.action}</p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+            <span class="text-xs font-semibold text-slate-700 dark:text-slate-300">${item.footerStat}</span>
+            <button type="button" onclick="openCaseModal(${idx})" class="text-sm font-semibold text-brand-600 dark:text-brand-400 hover:underline">
+              Read Breakdown →
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function createTestimonialCard({ rating, quote, name, role }) {
+      const card = document.createElement('div');
+      card.className = 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 flex flex-col justify-between';
+      card.innerHTML = `
+        <div>
+          <div class="text-amber-400 text-sm mb-3">${rating}</div>
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">“${quote}”</p>
+        </div>
+        <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800">
+          <p class="font-semibold text-sm text-slate-900 dark:text-white">${name}</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400">${role}</p>
+        </div>
+      `;
+      return card;
+    }
+
+    function renderTestimonials() {
+      const grid = document.getElementById('testimonials-grid');
+      grid.innerHTML = '';
+      initialTestimonials.forEach(t => grid.appendChild(createTestimonialCard(t)));
+    }
+
+    function toggleModal(id, show) {
+      const modal = document.getElementById(id);
+      modal.classList.toggle('hidden', !show);
+      modal.classList.toggle('flex', show);
+    }
+
+    function openCaseModal(index) {
+      const item = caseStudies[index];
+      document.getElementById('modal-tag').textContent = item.tag;
+      document.getElementById('modal-title').textContent = item.title;
+      document.getElementById('modal-body').innerHTML = `
+        <p><strong class="text-slate-900 dark:text-white">Challenge:</strong> ${item.challenge}</p>
+        <p><strong class="text-slate-900 dark:text-white">Strategy:</strong> ${item.strategy}</p>
+        <p><strong class="text-slate-900 dark:text-white">Execution:</strong> ${item.execution}</p>
+        <p class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300 font-medium">
+          <strong>Outcome:</strong> ${item.results}
+        </p>
+      `;
+      toggleModal('case-modal', true);
+    }
+
+    function handleAddTestimonial(e) {
+      e.preventDefault();
+      const newEntry = {
+        name: document.getElementById('rev-name').value.trim(),
+        role: document.getElementById('rev-role').value.trim(),
+        rating: document.getElementById('rev-rating').value,
+        quote: document.getElementById('rev-quote').value.trim()
+      };
+      document.getElementById('testimonials-grid').appendChild(createTestimonialCard(newEntry));
+      document.getElementById('testimonial-form').reset();
+      toggleModal('testimonial-modal', false);
+    }
+
+    function copyEmail() {
+      const email = document.getElementById('email-text').textContent.trim();
+      navigator.clipboard.writeText(email).then(() => {
+        const btn = document.getElementById('copy-email-btn');
+        btn.textContent = 'Copied!';
+        setTimeout(() => { btn.textContent = 'Copy Email'; }, 2000);
+      });
+    }
+
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const status = document.getElementById('form-status');
+      status.textContent = `Thanks, ${name}! Your message is ready—connect a form handler like Formspree to receive submissions in your inbox.`;
+      status.classList.remove('hidden');
+      e.target.reset();
+    }
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    if (localStorage.getItem('theme') === 'dark') {
+      document.documentElement.classList.add('dark');
+    }
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+      localStorage.setItem('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+    });
+
+    const mobileMenu = document.getElementById('mobile-menu');
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    renderCaseStudies();
+    renderTestimonials();
+  </script>
+</body>
+</html>
