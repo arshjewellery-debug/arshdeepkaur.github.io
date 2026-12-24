@@ -1,415 +1,81 @@
-<!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Arshdeep Kaur — Freelance Digital Marketer & Growth Specialist</title>
-  <meta name="description" content="Helping D2C brands and service businesses scale profitably with Paid Ads, SEO, and GA4 Analytics." />
+<section id="roi-simulator" class="py-16 sm:py-24">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="max-w-2xl mb-10">
+      <p class="text-sm font-semibold uppercase tracking-wider text-brand-600 mb-2">Interactive Estimator</p>
+      <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-tight text-slate-900 dark:text-white">
+        Estimate what tighter ads &amp; tracking can unlock
+      </h2>
+    </div>
 
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <div class="grid lg:grid-cols-12 gap-8 bg-slate-50 dark:bg-slate-900 p-6 sm:p-8 rounded-2xl border border-slate-200 dark:border-slate-800">
+      <div class="lg:col-span-7 space-y-6">
+        <div>
+          <div class="flex justify-between text-sm font-medium mb-2">
+            <label for="spend-range">Monthly Ad Spend</label>
+            <span id="spend-label" class="text-brand-600 font-semibold">₹1,50,000</span>
+          </div>
+          <input id="spend-range" type="range" min="25000" max="1000000" step="25000" value="150000" class="w-full accent-brand-600" />
+        </div>
 
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            display: ['Plus Jakarta Sans', 'sans-serif'],
-          },
-          colors: {
-            brand: {
-              50: '#EEF2FF',
-              100: '#E0E7FF',
-              500: '#6366F1',
-              600: '#4F46E5',
-              700: '#4338CA',
-            }
-          }
-        }
-      }
-    };
-  </script>
-</head>
-<body class="bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-brand-100 selection:text-brand-700">
+        <div>
+          <div class="flex justify-between text-sm font-medium mb-2">
+            <label for="cpl-range">Current Cost Per Lead (CPL)</label>
+            <span id="cpl-label" class="text-brand-600 font-semibold">₹1,200</span>
+          </div>
+          <input id="cpl-range" type="range" min="200" max="5000" step="100" value="1200" class="w-full accent-brand-600" />
+        </div>
 
-  <!-- Navbar -->
-  <header class="sticky top-0 z-40 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/85 dark:bg-slate-950/85 backdrop-blur-md">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-      <a href="#" class="font-display font-bold text-lg tracking-tight text-slate-900 dark:text-white">
-        Arshdeep Kaur<span class="text-brand-600">.</span>
-      </a>
-      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600 dark:text-slate-300">
-        <a href="#case-studies" class="hover:text-brand-600 dark:hover:text-brand-500 transition-colors">Case Studies</a>
-        <a href="#how-we-work" class="hover:text-brand-600 dark:hover:text-brand-500 transition-colors">How We Work</a>
-        <a href="#testimonials" class="hover:text-brand-600 dark:hover:text-brand-500 transition-colors">Testimonials</a>
-        <a href="#about" class="hover:text-brand-600 dark:hover:text-brand-500 transition-colors">About</a>
-        <a href="#contact" class="hover:text-brand-600 dark:hover:text-brand-500 transition-colors">Contact</a>
-      </nav>
-      <div class="flex items-center gap-3">
-        <button id="theme-toggle" aria-label="Toggle dark mode" class="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
-          <svg id="sun-icon" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
-          <svg id="moon-icon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
-        </button>
-        <a href="[YOUR_CALENDLY_OR_CAL_LINK]" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center px-4 py-2 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-sm font-medium transition-colors">
-          Book Audit
+        <div>
+          <div class="flex justify-between text-sm font-medium mb-2">
+            <label for="lift-range">Expected CPL Reduction</label>
+            <span id="lift-label" class="text-brand-600 font-semibold">30%</span>
+          </div>
+          <input id="lift-range" type="range" min="10" max="45" step="5" value="30" class="w-full accent-brand-600" />
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 flex flex-col justify-between bg-white dark:bg-slate-950 p-6 rounded-2xl border border-slate-200 dark:border-slate-800">
+        <div class="space-y-4">
+          <div>
+            <p class="text-xs uppercase tracking-wider text-slate-500">Projected New CPL</p>
+            <p id="new-cpl" class="font-display font-bold text-2xl text-slate-900 dark:text-white">₹840</p>
+          </div>
+          <div>
+            <p class="text-xs uppercase tracking-wider text-slate-500">Extra Leads / Month (Same Budget)</p>
+            <p id="extra-leads" class="font-display font-bold text-3xl text-brand-600">+54 leads</p>
+          </div>
+        </div>
+
+        <a href="#contact" class="mt-6 inline-flex items-center justify-center px-5 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold transition-colors">
+          Send These Numbers for a Free Audit
         </a>
       </div>
     </div>
-  </header>
-
-  <main>
-    <!-- 1. Hero Section -->
-    <section class="py-16 sm:py-24">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-12 items-center">
-        <div class="lg:col-span-7 space-y-6">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-50 dark:bg-brand-500/10 text-brand-700 dark:text-brand-100 text-xs sm:text-sm font-medium border border-brand-100 dark:border-brand-500/20">
-            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-            Accepting New Freelance Clients • Paid Ads &amp; SEO
-          </div>
-
-          <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl tracking-tight leading-[1.1] text-slate-900 dark:text-white">
-            Turn ad spend and search traffic into <span class="text-brand-600">predictable revenue</span>.
-          </h1>
-
-          <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl leading-relaxed">
-            I help D2C brands and service businesses lower cost per lead, scale winning Meta &amp; Google Ads campaigns, and build clean GA4 tracking—with weekly testing and zero fluff.
-          </p>
-
-          <div class="flex flex-wrap items-center gap-4 pt-2">
-            <a href="#case-studies" class="inline-flex items-center justify-center px-6 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm sm:text-base shadow-sm transition-colors">
-              View Case Studies
-            </a>
-            <a href="[YOUR_CALENDLY_OR_CAL_LINK]" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-6 py-3 rounded-xl border border-slate-300 dark:border-slate-700 hover:border-brand-500 dark:hover:border-brand-500 text-slate-800 dark:text-slate-100 font-semibold text-sm sm:text-base bg-white dark:bg-slate-900 transition-colors">
-              Book a Free 15-Min Audit
-            </a>
-          </div>
-        </div>
-
-        <div class="lg:col-span-5 flex justify-center lg:justify-end">
-          <div class="relative w-full max-w-sm aspect-[4/5] rounded-3xl overflow-hidden bg-gradient-to-br from-brand-50 via-slate-100 to-indigo-100 dark:from-slate-800 dark:via-slate-900 dark:to-indigo-950/60 shadow-xl ring-1 ring-slate-200/70 dark:ring-slate-800">
-            <img src="photo.jpeg" alt="Arshdeep Kaur — Freelance Digital Marketer" class="w-full h-full object-cover object-top" />
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 2. Case Studies Section -->
-    <section id="case-studies" class="py-16 sm:py-24 bg-slate-50 dark:bg-slate-900/50 border-y border-slate-200/70 dark:border-slate-800/70">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6">
-        <div class="max-w-2xl mb-12">
-          <p class="text-sm font-semibold uppercase tracking-wider text-brand-600 mb-2">Proven Work</p>
-          <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-tight text-slate-900 dark:text-white">
-            Case studies built on numbers, not vanity metrics.
-          </h2>
-        </div>
-
-        <div class="grid md:grid-cols-3 gap-6">
-          <!-- Card 1 -->
-          <article class="flex flex-col bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-shadow">
-            <span class="inline-block w-fit px-3 py-1 rounded-full text-xs font-semibold bg-brand-50 dark:bg-brand-500/10 text-brand-700 dark:text-brand-100 mb-4">
-              D2C Ayurvedic Skincare
-            </span>
-            <h3 class="font-display font-bold text-xl text-slate-900 dark:text-white mb-1">
-              Profitable Meta Ads Scaling
-            </h3>
-            <p class="text-xs font-medium text-slate-500 dark:text-slate-400 mb-5">
-              Ad Spend: Scaled from ₹50K to ₹2L/mo in 90 days
-            </p>
-            <div class="space-y-3 text-sm text-slate-600 dark:text-slate-300 flex-1">
-              <p><strong class="text-slate-900 dark:text-white">Challenge:</strong> Rising acquisition costs and creative fatigue stalled monthly revenue.</p>
-              <p><strong class="text-slate-900 dark:text-white">Action:</strong> Rebuilt campaign structure, launched weekly UGC hook tests, and refined retargeting.</p>
-              <p><strong class="text-slate-900 dark:text-white">Result:</strong> Scaled monthly spend 4× while keeping ROAS profitable across 90 days.</p>
-            </div>
-            <button onclick="openModal('modal-1')" class="mt-6 w-full py-2.5 px-4 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-brand-50 dark:hover:bg-brand-500/20 text-slate-800 dark:text-slate-100 hover:text-brand-700 dark:hover:text-brand-100 text-sm font-semibold transition-colors">
-              View Breakdown &amp; Proof
-            </button>
-          </article>
-
-          <!-- Card 2 -->
-          <article class="flex flex-col bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-shadow">
-            <span class="inline-block w-fit px-3 py-1 rounded-full text-xs font-semibold bg-brand-50 dark:bg-brand-500/10 text-brand-700 dark:text-brand-100 mb-4">
-              Home Renovation / Local Service Business
-            </span>
-            <h3 class="font-display font-bold text-xl text-slate-900 dark:text-white mb-1">
-              Local SEO &amp; Organic Lead Growth
-            </h3>
-            <p class="text-xs font-medium text-slate-500 dark:text-slate-400 mb-5">
-              Timeline: In 4 months
-            </p>
-            <div class="space-y-3 text-sm text-slate-600 dark:text-slate-300 flex-1">
-              <p><strong class="text-slate-900 dark:text-white">Challenge:</strong> Almost zero non-branded organic traffic and high reliance on referrals.</p>
-              <p><strong class="text-slate-900 dark:text-white">Action:</strong> Fixed technical SEO issues, built service-area landing pages, and optimised GBP.</p>
-              <p><strong class="text-slate-900 dark:text-white">Result:</strong> Consistent high-intent search impressions and inbound inquiries in 4 months.</p>
-            </div>
-            <button onclick="openModal('modal-2')" class="mt-6 w-full py-2.5 px-4 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-brand-50 dark:hover:bg-brand-500/20 text-slate-800 dark:text-slate-100 hover:text-brand-700 dark:hover:text-brand-100 text-sm font-semibold transition-colors">
-              View Breakdown &amp; Proof
-            </button>
-          </article>
-
-          <!-- Card 3 -->
-          <article class="flex flex-col bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-shadow">
-            <span class="inline-block w-fit px-3 py-1 rounded-full text-xs font-semibold bg-brand-50 dark:bg-brand-500/10 text-brand-700 dark:text-brand-100 mb-4">
-              Lead Generation &amp; CRO
-            </span>
-            <h3 class="font-display font-bold text-xl text-slate-900 dark:text-white mb-1">
-              Funnel Tracking &amp; Landing Page Lift
-            </h3>
-            <p class="text-xs font-medium text-slate-500 dark:text-slate-400 mb-5">
-              Timeframe: In 60 days • [Add Ad Budget Placeholder]
-            </p>
-            <div class="space-y-3 text-sm text-slate-600 dark:text-slate-300 flex-1">
-              <p><strong class="text-slate-900 dark:text-white">Challenge:</strong> Broken tracking and a leaky landing page drove up cost per lead.</p>
-              <p><strong class="text-slate-900 dark:text-white">Action:</strong> Rebuilt GA4 funnel events, simplified the lead form, and aligned ad-to-page copy.</p>
-              <p><strong class="text-slate-900 dark:text-white">Result:</strong> -34% CPL and +42% Form Conversion within 60 days.</p>
-            </div>
-            <button onclick="openModal('modal-3')" class="mt-6 w-full py-2.5 px-4 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-brand-50 dark:hover:bg-brand-500/20 text-slate-800 dark:text-slate-100 hover:text-brand-700 dark:hover:text-brand-100 text-sm font-semibold transition-colors">
-              View Breakdown &amp; Proof
-            </button>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. New "How We Work" Section -->
-    <section id="how-we-work" class="py-16 sm:py-24">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6">
-        <div class="max-w-2xl mb-12">
-          <p class="text-sm font-semibold uppercase tracking-wider text-brand-600 mb-2">Process</p>
-          <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-tight text-slate-900 dark:text-white">
-            How we work together
-          </h2>
-        </div>
-
-        <div class="grid md:grid-cols-3 gap-6">
-          <div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
-            <div class="w-10 h-10 rounded-xl bg-brand-600 text-white font-display font-bold flex items-center justify-center mb-5">1</div>
-            <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white mb-2">Audit &amp; Strategy</h3>
-            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-              Quick review of current ads, SEO gaps, and GA4 tracking.
-            </p>
-          </div>
-
-          <div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
-            <div class="w-10 h-10 rounded-xl bg-brand-600 text-white font-display font-bold flex items-center justify-center mb-5">2</div>
-            <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white mb-2">Launch &amp; Weekly Testing</h3>
-            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-              Campaign setup, UGC/ad creative testing, and landing page fixes.
-            </p>
-          </div>
-
-          <div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
-            <div class="w-10 h-10 rounded-xl bg-brand-600 text-white font-display font-bold flex items-center justify-center mb-5">3</div>
-            <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white mb-2">Clear Reporting</h3>
-            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-              Weekly ROI and CPL updates with zero jargon.
-            </p>
-          </div>
-        </div>
-
-        <p class="mt-8 text-center text-sm text-slate-500 dark:text-slate-400">
-          One-time GA4 &amp; Ads Audits and monthly retainers available.
-        </p>
-      </div>
-    </section>
-
-    <!-- 4. Testimonials Section (No "+ Add a Testimonial" button) -->
-    <section id="testimonials" class="py-16 sm:py-24 bg-slate-50 dark:bg-slate-900/50 border-y border-slate-200/70 dark:border-slate-800/70">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6">
-        <div class="max-w-2xl mb-12">
-          <p class="text-sm font-semibold uppercase tracking-wider text-brand-600 mb-2">Client Feedback</p>
-          <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-tight text-slate-900 dark:text-white">
-            What partners say
-          </h2>
-        </div>
-
-        <div class="grid md:grid-cols-2 gap-6">
-          <blockquote class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-            <p class="text-slate-700 dark:text-slate-300 text-sm sm:text-base leading-relaxed mb-4">
-              “Arshdeep cleaned up our ad account and tracking in the first two weeks. Our cost per lead dropped quickly, and the weekly updates actually make sense.”
-            </p>
-            <footer class="text-sm font-semibold text-slate-900 dark:text-white">
-              [Client Name] <span class="font-normal text-slate-500 dark:text-slate-400">— Founder, D2C Brand</span>
-            </footer>
-          </blockquote>
-
-          <blockquote class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-            <p class="text-slate-700 dark:text-slate-300 text-sm sm:text-base leading-relaxed mb-4">
-              “Fast execution and sharp with the numbers. Instead of sending bloated decks, Arshdeep tests new angles every week and focuses on revenue.”
-            </p>
-            <footer class="text-sm font-semibold text-slate-900 dark:text-white">
-              [Client Name] <span class="font-normal text-slate-500 dark:text-slate-400">— Owner, Local Service Business</span>
-            </footer>
-          </blockquote>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. Experience & About Section -->
-    <section id="about" class="py-16 sm:py-24">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-12 items-start">
-        <div class="lg:col-span-7 space-y-5">
-          <p class="text-sm font-semibold uppercase tracking-wider text-brand-600">About</p>
-          <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-tight text-slate-900 dark:text-white">
-            Faster testing cycles. Profitable ad spend. Clear outcomes.
-          </h2>
-          <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
-            Most accounts waste budget because they wait weeks to kill losing ads or run campaigns on broken tracking. I work directly with founders and lean teams to tighten funnels, launch rapid creative tests, and double down strictly on what lowers CPL and grows revenue.
-          </p>
-          <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
-            When we work together, you get direct communication, clean GA4 visibility, and a hands-on operator focused on your bottom line.
-          </p>
-        </div>
-
-        <div class="lg:col-span-5">
-          <div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-4">
-            <h3 class="font-display font-semibold text-sm uppercase tracking-wider text-slate-500 dark:text-slate-400">
-              Background Snapshot
-            </h3>
-            <div>
-              <p class="font-semibold text-slate-900 dark:text-white">Independent Digital Marketing Consultant</p>
-              <p class="text-sm text-slate-600 dark:text-slate-400">Paid Ads, SEO &amp; GA4 Analytics for D2C &amp; Service Brands</p>
-            </div>
-            <div class="pt-3 border-t border-slate-200 dark:border-slate-800">
-              <p class="font-semibold text-slate-900 dark:text-white">Digital Marketing Executive</p>
-              <p class="text-sm text-slate-600 dark:text-slate-400">Hands-on campaign execution, creative testing &amp; funnel reporting</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. Contact Section -->
-    <section id="contact" class="py-16 sm:py-24 bg-slate-50 dark:bg-slate-900/50 border-t border-slate-200/70 dark:border-slate-800/70">
-      <div class="max-w-3xl mx-auto px-4 sm:px-6">
-        <div class="text-center mb-10">
-          <p class="text-sm font-semibold uppercase tracking-wider text-brand-600 mb-2">Get In Touch</p>
-          <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-tight text-slate-900 dark:text-white mb-4">
-            Let’s grow your revenue
-          </h2>
-          <p class="text-slate-600 dark:text-slate-300">
-            Ready to lower your cost per lead or scale your store? Book a quick audit or send me your goals below.
-          </p>
-          <p class="mt-3 text-sm font-medium text-brand-600 dark:text-brand-500">
-            <a href="mailto:[YOUR_REAL_BUSINESS_EMAIL]" class="hover:underline">[YOUR_REAL_BUSINESS_EMAIL]</a>
-          </p>
-        </div>
-
-        <form action="mailto:[YOUR_REAL_BUSINESS_EMAIL]" method="POST" enctype="text/plain" class="bg-white dark:bg-slate-900 p-6 sm:p-8 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-5">
-          <div class="grid sm:grid-cols-2 gap-5">
-            <div>
-              <label for="name" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Name</label>
-              <input id="name" name="name" type="text" required placeholder="Your name" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
-            </div>
-            <div>
-              <label for="email" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Email</label>
-              <input id="email" name="email" type="email" required placeholder="you@company.com" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
-            </div>
-          </div>
-
-          <div>
-            <label for="inquiry-type" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Inquiry Type</label>
-            <select id="inquiry-type" name="inquiry_type" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
-              <option value="Freelance Ads / SEO Project" selected>Freelance Ads / SEO Project</option>
-              <option value="Free Ad / Analytics Review">Free Ad / Analytics Review</option>
-            </select>
-          </div>
-
-          <div>
-            <label for="message" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Goals &amp; Details</label>
-            <textarea id="message" name="message" rows="4" required placeholder="Share your website, monthly ad spend (if any), and main growth goal..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"></textarea>
-          </div>
-
-          <button type="submit" class="w-full py-3 px-6 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm transition-colors">
-            Send Inquiry
-          </button>
-        </form>
-      </div>
-    </section>
-  </main>
-
-  <!-- 7. Footer -->
-  <footer class="py-8 border-t border-slate-200 dark:border-slate-800">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center text-sm text-slate-500 dark:text-slate-400">
-      © 2026 Arshdeep Kaur. All rights reserved.
-    </div>
-  </footer>
-
-  <!-- Breakdown Modals -->
-  <div id="modal-1" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 p-4 backdrop-blur-sm" onclick="closeOnBackdrop(event, 'modal-1')">
-    <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-2xl w-full p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-2xl space-y-4">
-      <div class="flex items-start justify-between gap-4">
-        <div>
-          <p class="text-xs font-semibold uppercase tracking-wider text-brand-600">D2C Ayurvedic Skincare</p>
-          <h3 class="font-display font-bold text-2xl text-slate-900 dark:text-white">Meta Ads Breakdown</h3>
-        </div>
-        <button onclick="closeModal('modal-1')" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Close">✕</button>
-      </div>
-      <p class="text-sm text-slate-600 dark:text-slate-300">Monthly ad spend scaled from <strong>₹50K to ₹2L/mo in 90 days</strong> through structured testing and creative refreshes.</p>
-      <div class="aspect-video rounded-xl border-2 border-dashed border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 flex items-center justify-center p-6 text-center">
-        <p class="text-sm text-slate-500 dark:text-slate-400">[Placeholder: Insert anonymised Meta Ads Manager screenshot here]</p>
-      </div>
-    </div>
   </div>
+</section>
 
-  <div id="modal-2" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 p-4 backdrop-blur-sm" onclick="closeOnBackdrop(event, 'modal-2')">
-    <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-2xl w-full p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-2xl space-y-4">
-      <div class="flex items-start justify-between gap-4">
-        <div>
-          <p class="text-xs font-semibold uppercase tracking-wider text-brand-600">Home Renovation / Local Service Business</p>
-          <h3 class="font-display font-bold text-2xl text-slate-900 dark:text-white">Search Console Growth</h3>
-        </div>
-        <button onclick="closeModal('modal-2')" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Close">✕</button>
-      </div>
-      <p class="text-sm text-slate-600 dark:text-slate-300">Organic visibility and local search leads grown <strong>in 4 months</strong>.</p>
-      <div class="aspect-video rounded-xl border-2 border-dashed border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 flex items-center justify-center p-6 text-center">
-        <p class="text-sm text-slate-500 dark:text-slate-400">[Placeholder: Insert Google Search Console growth chart screenshot here]</p>
-      </div>
-    </div>
-  </div>
+<script>
+  const spendInput = document.getElementById('spend-range');
+  const cplInput = document.getElementById('cpl-range');
+  const liftInput = document.getElementById('lift-range');
 
-  <div id="modal-3" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 p-4 backdrop-blur-sm" onclick="closeOnBackdrop(event, 'modal-3')">
-    <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-2xl w-full p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-2xl space-y-4">
-      <div class="flex items-start justify-between gap-4">
-        <div>
-          <p class="text-xs font-semibold uppercase tracking-wider text-brand-600">Lead Generation &amp; CRO</p>
-          <h3 class="font-display font-bold text-2xl text-slate-900 dark:text-white">GA4 Funnel Results</h3>
-        </div>
-        <button onclick="closeModal('modal-3')" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Close">✕</button>
-      </div>
-      <p class="text-sm text-slate-600 dark:text-slate-300">Achieved <strong>-34% CPL</strong> and <strong>+42% Form Conversion</strong> within <strong>60 days</strong>.</p>
-      <div class="aspect-video rounded-xl border-2 border-dashed border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 flex items-center justify-center p-6 text-center">
-        <p class="text-sm text-slate-500 dark:text-slate-400">[Placeholder: Insert GA4 funnel screenshot here]</p>
-      </div>
-    </div>
-  </div>
+  function updateSimulator() {
+    const spend = Number(spendInput.value);
+    const cpl = Number(cplInput.value);
+    const lift = Number(liftInput.value);
 
-  <script>
-    // Dark mode toggle
-    const themeToggle = document.getElementById('theme-toggle');
-    themeToggle.addEventListener('click', () => {
-      document.documentElement.classList.toggle('dark');
-    });
+    const newCpl = Math.round(cpl * (1 - lift / 100));
+    const currentLeads = spend / cpl;
+    const projectedLeads = spend / newCpl;
+    const extraLeads = Math.max(0, Math.round(projectedLeads - currentLeads));
 
-    // Modal controls
-    function openModal(id) {
-      const el = document.getElementById(id);
-      el.classList.remove('hidden');
-      el.classList.add('flex');
-    }
-    function closeModal(id) {
-      const el = document.getElementById(id);
-      el.classList.add('hidden');
-      el.classList.remove('flex');
-    }
-    function closeOnBackdrop(event, id) {
-      if (event.target.id === id) closeModal(id);
-    }
-  </script>
-</body>
-</html>
+    document.getElementById('spend-label').textContent = '₹' + spend.toLocaleString('en-IN');
+    document.getElementById('cpl-label').textContent = '₹' + cpl.toLocaleString('en-IN');
+    document.getElementById('lift-label').textContent = lift + '%';
+    document.getElementById('new-cpl').textContent = '₹' + newCpl.toLocaleString('en-IN');
+    document.getElementById('extra-leads').textContent = '+' + extraLeads + ' leads';
+  }
+
+  [spendInput, cplInput, liftInput].forEach((el) => el.addEventListener('input', updateSimulator));
+  updateSimulator();
+</script>
