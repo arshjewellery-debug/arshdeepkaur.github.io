@@ -343,7 +343,7 @@
     </section>
   </main>
 
-  <!-- 9. FOOTER -->
+<!-- 9. FOOTER -->
   <footer class="bg-slate-950 text-slate-300 py-12 border-t border-slate-800">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 grid md:grid-cols-3 gap-8">
       <div>
@@ -353,8 +353,8 @@
       <div>
         <p class="font-semibold text-white text-sm uppercase tracking-wider mb-3">Contact Info</p>
         <ul class="space-y-2 text-sm text-slate-400">
-          <li>Email: <a href="mailto:[YOUR_EMAIL]" class="hover:text-white transition-colors">[YOUR_EMAIL]</a></li>
-          <li>Location: Punjab, India</li>
+          <li>Email: <a href="mailto:arshdeepiim@gmail.com" class="hover:text-white transition-colors">arshdeepiim@gmail.com</a></li>
+          <li>Location: Mohali, Punjab, India</li>
           <li>Availability: Remote Worldwide</li>
         </ul>
       </div>
@@ -362,8 +362,8 @@
         <p class="font-semibold text-white text-sm uppercase tracking-wider mb-3">Social Links</p>
         <div class="flex flex-wrap gap-3 text-sm">
           <a href="https://github.com/arshjewellery-debug" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 hover:border-brand-500 text-slate-200 transition-colors">GitHub</a>
-          <a href="[YOUR_LINKEDIN_URL]" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 hover:border-brand-500 text-slate-200 transition-colors">LinkedIn</a>
-          <a href="[YOUR_X_URL]" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 hover:border-brand-500 text-slate-200 transition-colors">X / Twitter</a>
+          <a href="https://wa.me/91[YOUR_WHATSAPP_NUMBER]" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 hover:border-emerald-500 text-slate-200 transition-colors">WhatsApp</a>
+          <a href="https://instagram.com/[YOUR_INSTAGRAM_USERNAME]" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 hover:border-pink-500 text-slate-200 transition-colors">Instagram</a>
         </div>
       </div>
     </div>
@@ -372,73 +372,5 @@
       <p>Built as an AI Auditor Portfolio</p>
     </div>
   </footer>
-
-  <!-- INTERACTIVE SCRIPTS -->
-  <script>
-    // Mobile menu toggle
-    const menuToggle = document.getElementById('menu-toggle');
-    const mobileMenu = document.getElementById('mobile-menu');
-    menuToggle.addEventListener('click', () => {
-      mobileMenu.classList.toggle('hidden');
-    });
-    mobileMenu.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
-    });
-
-    // ROI & Risk Simulator
-    const spendInput = document.getElementById('spend-range');
-    const cplInput = document.getElementById('cpl-range');
-    const liftInput = document.getElementById('lift-range');
-    const riskBadge = document.getElementById('risk-badge');
-
-    function updateSimulator() {
-      const spend = Number(spendInput.value);
-      const cpl = Number(cplInput.value);
-      const lift = Number(liftInput.value);
-      const newCpl = Math.round(cpl * (1 - lift / 100));
-      const currentLeads = spend / cpl;
-      const projectedLeads = spend / newCpl;
-      const extraLeads = Math.max(0, Math.round(projectedLeads - currentLeads));
-
-      document.getElementById('spend-label').textContent = '₹' + spend.toLocaleString('en-IN');
-      document.getElementById('cpl-label').textContent = '₹' + cpl.toLocaleString('en-IN');
-      document.getElementById('lift-label').textContent = lift + '%';
-      document.getElementById('new-cpl').textContent = '₹' + newCpl.toLocaleString('en-IN');
-      document.getElementById('extra-leads').textContent = '+' + extraLeads + ' outcomes';
-
-      if (spend >= 500000 || lift >= 35) {
-        riskBadge.textContent = 'High Audit Priority';
-        riskBadge.className = 'inline-block mt-1 px-3 py-1 rounded-full text-xs font-semibold bg-rose-100 text-rose-800';
-      } else if (spend >= 150000) {
-        riskBadge.textContent = 'Moderate Risk';
-        riskBadge.className = 'inline-block mt-1 px-3 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-800';
-      } else {
-        riskBadge.textContent = 'Low Risk';
-        riskBadge.className = 'inline-block mt-1 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800';
-      }
-    }
-
-    [spendInput, cplInput, liftInput].forEach((el) => el.addEventListener('input', updateSimulator));
-    updateSimulator();
-
-    // Auto-fill query box when clicking "Send These Numbers for a Free Audit"
-    document.getElementById('send-audit-btn').addEventListener('click', () => {
-      const spend = document.getElementById('spend-label').textContent;
-      const cpl = document.getElementById('cpl-label').textContent;
-      const lift = document.getElementById('lift-label').textContent;
-      document.getElementById('message').value =
-        `Hi Arshdeep, I ran the simulator (Monthly Spend: ${spend}, Current CPL: ${cpl}, Target Gain: ${lift}). I'd like a free initial AI audit.`;
-    });
-
-    // Form submit feedback
-    document.getElementById('query-form').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const status = document.getElementById('form-status');
-      status.textContent = 'Thanks! Your query has been recorded. (Connect Formspree or EmailJS to receive emails directly.)';
-      status.classList.remove('hidden');
-      e.target.reset();
-    });
-  </script>
-
 </body>
 </html>
